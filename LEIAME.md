@@ -4,7 +4,7 @@ Jogo no navegador, sem instalação. Feito a partir do Livro de Regras v0.5 e da
 
 ## Como jogar
 
-- **Online:** abra o link do artefato no claude.ai.
+- **Online:** https://joaoeversonp.github.io/Super-Onze-TCG/ (também dá para instalar como app no celular).
 - **No seu computador:** dê dois cliques em `dist/super-onze-tcg.html`. Abre em qualquer navegador (Chrome, Edge, Firefox). Fora do claude.ai, os botões de download de JSON funcionam direto.
 
 ## Jogar on-line com um amigo

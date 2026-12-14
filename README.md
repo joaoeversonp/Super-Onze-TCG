@@ -2,7 +2,7 @@
 
 Jogo de cartas (TCG) de futebol estilo anime, jogável no navegador.
 
-**Jogar:** https://joaoeversonp.github.io/super-onze-tcg/
+**Jogar:** https://joaoeversonp.github.io/Super-Onze-TCG/
 
 - `src/` — código do jogo (motor, telas, estilos)
 - `data/` — base de cartas e decks iniciais
