@@ -1,0 +1,78 @@
+{
+  "formato": "super-onze-tcg/deck",
+  "versao": 1,
+  "nome": "Verde",
+  "goleiroInicial": "cmxfelp6nztf",
+  "cartas": [
+    {
+      "id": "cmxfelp6nztf",
+      "nome": "Hyogo Inokuchi",
+      "copias": 2
+    },
+    {
+      "id": "cmxfff0r5cpd",
+      "nome": "Noboru Saruta",
+      "copias": 3
+    },
+    {
+      "id": "cmxff3cdm1uv",
+      "nome": "Ryota Tori",
+      "copias": 3
+    },
+    {
+      "id": "cmxfflkrl78c",
+      "nome": "Seiji Owashi",
+      "copias": 3
+    },
+    {
+      "id": "cmxfg73fwvpg",
+      "nome": "Kame Leon",
+      "copias": 3
+    },
+    {
+      "id": "cmxfeu4fe89b",
+      "nome": "Ko Shishio",
+      "copias": 3
+    },
+    {
+      "id": "cmxffvwby4eg",
+      "nome": "Shoma Hebimaru",
+      "copias": 3
+    },
+    {
+      "id": "cmxffzr4i7m6",
+      "nome": "Chita Suizenji",
+      "copias": 3
+    },
+    {
+      "id": "cmxfzoff1m3b",
+      "nome": "Acelerador Turbo",
+      "copias": 3
+    },
+    {
+      "id": "cmxfzzja3ci9",
+      "nome": "Ataque do Condor",
+      "copias": 3
+    },
+    {
+      "id": "cmxfzg7d0g09",
+      "nome": "Tomada Rápida",
+      "copias": 3
+    },
+    {
+      "id": "cmxfzbc6499k",
+      "nome": "Chute Tarzan",
+      "copias": 3
+    },
+    {
+      "id": "cmxfzvlbrep7",
+      "nome": "Super Tatu",
+      "copias": 3
+    },
+    {
+      "id": "cmxfynrzi1ly",
+      "nome": "Deslize Veloz",
+      "copias": 3
+    }
+  ]
+}

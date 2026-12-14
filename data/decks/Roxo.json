@@ -1,0 +1,138 @@
+{
+  "formato": "super-onze-tcg/deck",
+  "versao": 1,
+  "nome": "Roxo",
+  "goleiroInicial": "cmxadar7jsad",
+  "cartas": [
+    {
+      "id": "cmxadar7jsad",
+      "nome": "Kojiro Genda",
+      "copias": 1
+    },
+    {
+      "id": "cmxguc7eeiza",
+      "nome": "Takeshi Sugimori",
+      "copias": 1
+    },
+    {
+      "id": "cmxgwl59ntyg",
+      "nome": "Seri Yamagishi",
+      "copias": 2
+    },
+    {
+      "id": "cmxgw3u17ptu",
+      "nome": "Arata Shimozuru",
+      "copias": 2
+    },
+    {
+      "id": "cmxc6xossb8p",
+      "nome": "Daiki Jimon",
+      "copias": 2
+    },
+    {
+      "id": "cmxadhxppqi8",
+      "nome": "Densuke Ono",
+      "copias": 2
+    },
+    {
+      "id": "cmxc7yefkxvz",
+      "nome": "Jiro Sakuma",
+      "copias": 2
+    },
+    {
+      "id": "cmxgvfnhdg2w",
+      "nome": "Kei Fujimaru",
+      "copias": 2
+    },
+    {
+      "id": "cmxaelj3j90x",
+      "nome": "Kenya Narukami",
+      "copias": 2
+    },
+    {
+      "id": "cmxgvcaaabbp",
+      "nome": "Kyo Murobushi",
+      "copias": 2
+    },
+    {
+      "id": "cmxc6ecnyd8d",
+      "nome": "Yuto Kido",
+      "copias": 2
+    },
+    {
+      "id": "cmxc63u4n88h",
+      "nome": "Shuichiro Domen",
+      "copias": 2
+    },
+    {
+      "id": "cmxc5yuzf40q",
+      "nome": "Wataru Henmi",
+      "copias": 2
+    },
+    {
+      "id": "cmxc7tyu94jh",
+      "nome": "Jiro Sakuma",
+      "copias": 1
+    },
+    {
+      "id": "cmxc69gyxb8z",
+      "nome": "Yuto Kido",
+      "copias": 1
+    },
+    {
+      "id": "cmxc9w6sll3g",
+      "nome": "Bola Ilusão",
+      "copias": 2
+    },
+    {
+      "id": "cmxcabsr6kag",
+      "nome": "Subjulgar",
+      "copias": 2
+    },
+    {
+      "id": "cmxcajro9eg7",
+      "nome": "Terremoto",
+      "copias": 2
+    },
+    {
+      "id": "cmxgws8e5w13",
+      "nome": "Escâner Defensivo",
+      "copias": 2
+    },
+    {
+      "id": "cmxgwvv8fmc0",
+      "nome": "Campo de Força",
+      "copias": 1
+    },
+    {
+      "id": "cmxca5d1oxye",
+      "nome": "Deslize Mortal",
+      "copias": 1
+    },
+    {
+      "id": "cmxc8vsoeo8v",
+      "nome": "Impulso Duplo",
+      "copias": 1
+    },
+    {
+      "id": "cmxc80awvq5w",
+      "nome": "Pinguim Imperial Nº 2",
+      "copias": 1
+    },
+    {
+      "id": "cmxcarbcg2kz",
+      "nome": "Mega Barreira Luminosa",
+      "copias": 1
+    },
+    {
+      "id": "cmxhc5kbr8tp",
+      "nome": "Punho Foguete",
+      "copias": 1
+    },
+    {
+      "id": "cmxc90ogcrv8",
+      "nome": "Zona Mortal",
+      "copias": 1
+    }
+  ]
+}

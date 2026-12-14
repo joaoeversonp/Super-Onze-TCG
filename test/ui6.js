@@ -1,0 +1,21 @@
+const root = require('child_process').execSync('npm root -g').toString().trim();
+const { chromium } = require(root + '/playwright');
+(async () => {
+  const b = await chromium.launch({ executablePath: '/usr/bin/google-chrome' });
+  const pg = await b.newPage({ viewport: { width: 1440, height: 860 } });
+  const errs = []; pg.on('pageerror', e => errs.push('PAGEERR ' + e.message));
+  await pg.goto('file:///home/user/so/dist/super-onze-tcg.html'); await pg.waitForTimeout(900);
+  await pg.click('[data-nav=ai]'); await pg.waitForTimeout(300);
+  console.log('decks:', await pg.$$eval('#dk0 option', o => o.map(x => x.textContent)));
+  await pg.selectOption('#dk0', { label: 'Otaku + Sobrenatural (exemplo)' }); await pg.waitForTimeout(200);
+  await pg.click('[data-start]'); await pg.waitForTimeout(1200);
+  await pg.evaluate(() => { const S = __so11.st.S, P = S.players[0]; const js = P.hand.filter(h => S.db[h.id].kind === 'jogador').slice(0, 2);
+    js.forEach((h, i) => { P.hand.splice(P.hand.indexOf(h), 1); P.line[i] = h; }); S.pending = [{ p: 0, kind: 'tutor', w: 'azul', n: 1, why: 'Tatsuhito Akeido' }]; __so11.renderGame(); });
+  await pg.waitForTimeout(300);
+  console.log('panel:', (await pg.textContent('.act')).slice(0, 140));
+  const n0 = await pg.evaluate(() => __so11.st.S.players[0].hand.length);
+  await pg.screenshot({ path: "/home/user/so/test/shots/tutor.png" }); await pg.click("[data-tutor] >> nth=1"); await pg.waitForTimeout(400); console.log("hand", n0, "->", await pg.evaluate(() => __so11.st.S.players[0].hand.length), await pg.evaluate(() => __so11.st.S.log.slice(-1)[0].msg));
+  await pg.screenshot({ path: '/home/user/so/test/shots/bench.png' });
+  console.log(await pg.evaluate(() => { const P = __so11.st.S.players[0]; return { line: P.line.filter(Boolean).length, bench: P.bench.filter(Boolean).length, pending: __so11.st.S.pending.length }; }));
+  console.log(errs); await b.close();
+})();

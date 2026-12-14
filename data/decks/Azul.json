@@ -1,0 +1,108 @@
+{
+  "formato": "super-onze-tcg/deck",
+  "versao": 1,
+  "nome": "Azul",
+  "goleiroInicial": "cmxcjr3niqu1",
+  "cartas": [
+    {
+      "id": "cmxcjr3niqu1",
+      "nome": "Juzo Nata",
+      "copias": 1
+    },
+    {
+      "id": "cmxdgzcg0z69",
+      "nome": "Furan Ken",
+      "copias": 2
+    },
+    {
+      "id": "cmxemfs9f69q",
+      "nome": "Hideo Muteki",
+      "copias": 2
+    },
+    {
+      "id": "cmxemh8qynr5",
+      "nome": "Tatsuhito Akeido",
+      "copias": 2
+    },
+    {
+      "id": "cmxdh6bf5wn8",
+      "nome": "Wataru Sanzu",
+      "copias": 2
+    },
+    {
+      "id": "cmxem5gjpe3a",
+      "nome": "Itsuki Onra",
+      "copias": 2
+    },
+    {
+      "id": "cmxenbvei33x",
+      "nome": "Konomu Geimu",
+      "copias": 2
+    },
+    {
+      "id": "cmxennec61y7",
+      "nome": "Moe Manga",
+      "copias": 2
+    },
+    {
+      "id": "cmxelm16vkj9",
+      "nome": "Raito Noberu",
+      "copias": 2
+    },
+    {
+      "id": "cmxdhe2sw68q",
+      "nome": "Kenichi Tsukimura",
+      "copias": 2
+    },
+    {
+      "id": "cmxdhac11yez",
+      "nome": "Tataru Yatsuhaka",
+      "copias": 2
+    },
+    {
+      "id": "cmxdhhuiqait",
+      "nome": "Hiroyuki Yukoku",
+      "copias": 2
+    },
+    {
+      "id": "cmxdif7vzad1",
+      "nome": "Abraço das Sombras",
+      "copias": 3
+    },
+    {
+      "id": "cmxdi1w72p2f",
+      "nome": "Chute Fantasmal",
+      "copias": 3
+    },
+    {
+      "id": "cmxeo3zto9hz",
+      "nome": "Bola Falsa",
+      "copias": 2
+    },
+    {
+      "id": "cmxeokx8ubtn",
+      "nome": "Ciclone",
+      "copias": 2
+    },
+    {
+      "id": "cmxeoavfurfk",
+      "nome": "Baque Ultrassônico",
+      "copias": 2
+    },
+    {
+      "id": "cmxenywxjp7c",
+      "nome": "Confusão",
+      "copias": 2
+    },
+    {
+      "id": "cmxdi8ozzp7d",
+      "nome": "Puxada Fantasma",
+      "copias": 2
+    },
+    {
+      "id": "cmxdimm7zivr",
+      "nome": "Cadeado Fantasma",
+      "copias": 2
+    }
+  ]
+}

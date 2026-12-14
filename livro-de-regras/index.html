@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Super Onze TCG · Livro de Regras</title>
+<meta name="claude:search" content="Livro de Regras v0.6 do Super Onze TCG, um jogo de cartas de futebol para dois jogadores. A pessoa navega pelas seções por um índice lateral e busca qualquer termo nas regras. Visual de estádio à noite, com gramado iluminado e diagrama do campo de jogo. Manual, regulamento, rulebook de card game.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Saira+Condensed:ital,wght@0,600;0,700;0,800;1,800&family=Saira:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: manual oficial de campeonato, claro e confiável, com a energia de transmissão noturna do jogo
+   IDEA: o livro de regras como o programa oficial da partida, entregue no estádio sob os refletores
+   PICTURE: o campo visto de cima, com a linha de 5 lugares, a Zona do Goleiro e o banco de cada lado
+   COLOUR and TYPE: noite grafite, grama profunda, branco quente e ciano frio, igual ao jogo; Saira Condensed nos títulos, Saira no texto
+   LAYOUT: capa com o diagrama do campo, depois índice fixo à esquerda com busca e o texto das regras à direita */
+:root{color-scheme:dark;--bg:#06090e;--bg2:#0b1119;--panel:#0f161f;--panel2:#151e2a;--line:rgba(255,255,255,.09);--line2:rgba(255,255,255,.16);
+--ink:#e9eef5;--mut:#93a0b2;--acc:#43c6ff;--warm:#f2c14e;--red:#e5484d;--grass:#14512a;--h:"Saira Condensed","Arial Narrow",sans-serif}
+:root[data-theme=light],:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.6 "Saira",system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+html{scroll-padding-top:84px;scroll-behavior:smooth}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.beam{animation:none!important}}
+a{color:var(--acc)}
+code{font:600 .88em ui-monospace,monospace;background:var(--panel2);padding:1px 5px;border-radius:4px;overflow-wrap:anywhere}
+.scroll{overflow-x:auto}
+
+/* capa */
+.hero{position:relative;overflow:hidden;padding:clamp(28px,5vw,64px) max(5vw,16px) clamp(24px,4vw,48px);display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(20px,4vw,56px);align-items:center;
+background:radial-gradient(ellipse 55% 50% at 12% -10%,rgba(190,225,255,.22),transparent 70%),radial-gradient(ellipse 55% 50% at 88% -10%,rgba(190,225,255,.18),transparent 70%),linear-gradient(180deg,#05080d 0%,#0a1420 60%,#0b2415 100%)}
+.beam{position:absolute;top:-40%;width:28%;height:150%;background:linear-gradient(180deg,rgba(200,235,255,.12),transparent 70%);transform:rotate(18deg);pointer-events:none;animation:sway 9s ease-in-out infinite alternate}
+.beam.b2{right:4%;transform:rotate(-18deg);animation-delay:-4s}
+@keyframes sway{to{opacity:.45}}
+.hero h1{margin:0;font:italic 800 clamp(48px,7.5vw,96px)/.9 var(--h);letter-spacing:-.01em}
+.hero h1 span{display:block;color:transparent;-webkit-text-stroke:1.5px rgba(255,255,255,.85)}
+.kick{color:var(--acc);font:700 17px var(--h);margin:0 0 8px}
+.hero p.lead{color:var(--mut);font-size:17px;max-width:46ch;margin:14px 0 0}
+.facts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin-top:24px;border-top:1px solid var(--line2)}
+.facts div{padding:12px 10px 0 0}
+.facts b{display:block;font:700 clamp(26px,3vw,34px)/1 var(--h);color:#fff}
+.facts span{font-size:13px;color:var(--mut)}
+.pitch{position:relative;z-index:1}
+.pitch svg{width:100%;height:auto;display:block;filter:drop-shadow(0 20px 40px rgba(0,0,0,.5))}
+.pitch svg text{font:600 15px "Saira",sans-serif;fill:#fff}
+.pitch svg .lb{font:700 17px "Saira Condensed",sans-serif;letter-spacing:.02em}
+.legend{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:13px;color:var(--mut);margin-top:10px}
+.legend i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:6px;vertical-align:-1px}
+
+/* corpo */
+.wrap{display:grid;grid-template-columns:290px minmax(0,1fr);max-width:1240px;margin:0 auto;gap:clamp(24px,4vw,56px);padding:0 max(4vw,16px) 80px}
+.side{position:sticky;top:0;align-self:start;max-height:100vh;overflow:auto;padding:24px 4px 24px 0}
+.search{position:relative}
+.search input{width:100%;font:16px "Saira",sans-serif;color:var(--ink);background:var(--bg2);border:1px solid var(--line2);border-radius:8px;padding:11px 36px 11px 38px;min-height:46px}
+.search input:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.search svg{position:absolute;left:12px;top:14px;width:18px;height:18px;stroke:var(--mut)}
+.search button{position:absolute;right:4px;top:4px;width:38px;height:38px;border:0;background:none;color:var(--mut);font-size:20px;cursor:pointer;border-radius:6px}
+.search button:focus-visible{outline:2px solid var(--acc)}
+.count{font-size:13px;color:var(--mut);min-height:20px;margin:8px 2px 4px}
+.toc,.toc ul{list-style:none;margin:0;padding:0}
+.toc a{display:flex;gap:10px;align-items:baseline;padding:7px 10px;border-radius:6px;color:var(--ink);text-decoration:none;font-weight:500;border-left:2px solid transparent}
+.toc a b{font:700 15px var(--h);color:var(--mut);width:18px;flex:none}
+.toc ul a{padding:4px 10px 4px 38px;font-size:14px;color:var(--mut)}
+.toc a:hover{background:var(--panel)}
+.toc a.on{background:linear-gradient(90deg,rgba(67,198,255,.14),transparent);border-left-color:var(--acc)}
+.toc a.on b{color:var(--acc)}
+.toc a.dim{opacity:.32}
+.chips{display:none}
+main{padding-top:20px;max-width:760px}
+.sec{padding:28px 0 12px;border-bottom:1px solid var(--line)}
+.sec.hide,.hide{display:none}
+h2{font:700 clamp(30px,3.6vw,40px)/1.05 var(--h);margin:0 0 14px;display:flex;gap:14px;align-items:baseline;text-wrap:balance}
+h2 b{font-weight:800;font-style:italic;color:var(--acc);font-size:.8em;flex:none;min-width:1.4em}
+h3{font:700 23px/1.15 var(--h);margin:26px 0 8px;color:#fff}
+p,li{max-width:70ch}
+ul,ol{padding-left:22px;margin:10px 0}
+li{margin:6px 0}
+li::marker{color:var(--acc)}
+ol>li::marker{font-weight:700}
+strong{color:#fff;font-weight:600}
+mark{background:var(--warm);color:#111;border-radius:3px;padding:0 1px}
+.note{margin:14px 0;padding:12px 16px;border:1px solid var(--line2);border-radius:8px;background:var(--panel);color:var(--mut);font-size:15px}
+table{border-collapse:collapse;margin:14px 0;font-size:15px;min-width:420px}
+th{font:700 15px var(--h);text-align:left;color:var(--mut);padding:8px 16px 8px 0;border-bottom:1px solid var(--line2)}
+td{padding:9px 16px 9px 0;border-bottom:1px solid var(--line);white-space:nowrap}
+.sw{display:inline-block;width:14px;height:14px;border-radius:50%;background:var(--c);margin-right:10px;vertical-align:-2px;box-shadow:0 0 0 2px rgba(255,255,255,.15)}
+.chip{display:inline-block;width:22px;height:12px;border-radius:3px;background:var(--c);margin-right:8px;vertical-align:-1px}
+.empty{padding:40px 0;color:var(--mut);font-size:17px}
+.top{position:fixed;right:18px;bottom:18px;width:48px;height:48px;border-radius:50%;border:1px solid var(--line2);background:var(--panel2);color:var(--ink);font-size:20px;cursor:pointer;opacity:0;pointer-events:none;transition:opacity .2s}
+.top.show{opacity:1;pointer-events:auto}
+.top:focus-visible{outline:2px solid var(--acc)}
+footer{text-align:center;color:var(--mut);font-size:13px;padding:24px 16px 40px;border-top:1px solid var(--line)}
+
+@media(max-width:900px){
+ .hero{grid-template-columns:minmax(0,1fr)}
+ .wrap{grid-template-columns:minmax(0,1fr)}
+ .side{position:sticky;top:0;z-index:5;max-height:none;overflow:visible;background:rgba(6,9,14,.94);backdrop-filter:blur(8px);padding:10px 0 8px;margin:0 calc(-1*max(4vw,16px));padding-inline:max(4vw,16px);border-bottom:1px solid var(--line)}
+ .toc{display:none}
+ .count{margin:6px 2px 0;min-height:0}
+ .chips{display:flex;gap:6px;overflow-x:auto;padding:8px 0 2px;scrollbar-width:none}
+ .chips a{flex:none;font-size:14px;padding:6px 12px;border:1px solid var(--line2);border-radius:999px;color:var(--ink);text-decoration:none;white-space:nowrap}
+ .chips a b{color:var(--acc);margin-right:6px;font-family:var(--h)}
+ .chips a.on{border-color:var(--acc);background:rgba(67,198,255,.12)}
+ html{scroll-padding-top:140px}
+}
+@media(max-width:600px){.facts{grid-template-columns:repeat(2,minmax(0,1fr))}.facts div{padding-bottom:8px}body{font-size:16px}}
+</style>
+</head>
+<body>
+<header class="hero">
+ <div class="beam" style="left:4%"></div><div class="beam b2"></div>
+ <div style="position:relative;z-index:1">
+  <p class="kick">Super Onze TCG · Versão 0.6</p>
+  <h1>Livro de<span>Regras</span></h1>
+  <p class="lead">Cada partida é um jogo de futebol em 2 tempos. Para marcar, o atacante precisa furar a defesa e depois vencer o goleiro. Sem sorte nos combates: só números, técnicas e desgaste.</p>
+  <div class="facts">
+   <div><b>41</b><span>cartas no deck</span></div>
+   <div><b>2 × 7</b><span>tempos × turnos</span></div>
+   <div><b>8</b><span>teto de Espírito</span></div>
+   <div><b>8</b><span>limite de mão</span></div>
+  </div>
+ </div>
+ <figure class="pitch" style="margin:0">
+  <svg viewBox="0 0 760 470" role="img" aria-label="Diagrama do campo: cada jogador tem uma linha de 5 lugares, uma Zona do Goleiro e um banco com até 5 lugares">
+   <defs>
+    <linearGradient id="gr" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1a6634"/><stop offset="1" stop-color="#0f4321"/></linearGradient>
+    <pattern id="st" width="80" height="470" patternUnits="userSpaceOnUse"><rect width="40" height="470" fill="rgba(255,255,255,.04)"/></pattern>
+    <g id="slot"><rect x="-26" y="-36" width="52" height="72" rx="6" fill="rgba(4,12,8,.55)" stroke="currentColor" stroke-width="2" stroke-dasharray="5 4"/></g>
+    <g id="card"><rect x="-26" y="-36" width="52" height="72" rx="6" fill="#0d1a26" stroke="currentColor" stroke-width="2.5"/><rect x="-20" y="-30" width="40" height="34" rx="3" fill="currentColor" opacity=".35"/><rect x="-20" y="10" width="28" height="5" rx="2" fill="#fff" opacity=".6"/><rect x="-20" y="20" width="18" height="5" rx="2" fill="#fff" opacity=".35"/></g>
+   </defs>
+   <rect x="8" y="8" width="560" height="454" rx="10" fill="url(#gr)"/>
+   <rect x="8" y="8" width="560" height="454" rx="10" fill="url(#st)"/>
+   <g fill="none" stroke="rgba(255,255,255,.55)" stroke-width="2">
+    <rect x="22" y="22" width="532" height="426" rx="2"/><line x1="22" y1="235" x2="554" y2="235"/><circle cx="288" cy="235" r="46"/>
+    <rect x="198" y="22" width="180" height="58"/><rect x="198" y="390" width="180" height="58"/>
+   </g>
+   <circle cx="288" cy="235" r="4" fill="#fff"/>
+   <!-- adversário -->
+   <g color="#e5484d">
+    <use href="#card" x="128" y="172"/><use href="#card" x="208" y="172"/><use href="#slot" x="288" y="172"/><use href="#card" x="368" y="172"/><use href="#slot" x="448" y="172"/>
+    <use href="#card" x="288" y="70" transform="rotate(0)"/>
+   </g>
+   <!-- você -->
+   <g color="#43c6ff">
+    <use href="#card" x="128" y="298"/><use href="#card" x="208" y="298"/><use href="#card" transform="translate(288 298) rotate(90)"/><use href="#slot" x="368" y="298"/><use href="#card" x="448" y="298"/>
+    <use href="#card" x="288" y="400"/>
+   </g>
+   <!-- bancos -->
+   <rect x="590" y="8" width="162" height="215" rx="10" fill="#0b1119" stroke="rgba(255,255,255,.14)"/>
+   <rect x="590" y="247" width="162" height="215" rx="10" fill="#0b1119" stroke="rgba(255,255,255,.14)"/>
+   <g color="#e5484d" transform="translate(0 -6) scale(1)">
+    <use href="#card" transform="translate(632 80) scale(.62)"/><use href="#card" transform="translate(671 80) scale(.62)"/><use href="#card" transform="translate(710 80) scale(.62)"/><use href="#slot" transform="translate(651 140) scale(.62)"/><use href="#slot" transform="translate(690 140) scale(.62)"/>
+   </g>
+   <g color="#43c6ff">
+    <use href="#card" transform="translate(632 330) scale(.62)"/><use href="#card" transform="translate(671 330) scale(.62)"/><use href="#slot" transform="translate(710 330) scale(.62)"/><use href="#slot" transform="translate(651 390) scale(.62)"/><use href="#slot" transform="translate(690 390) scale(.62)"/>
+   </g>
+   <text class="lb" x="671" y="36" text-anchor="middle">Banco · até 5</text>
+   <text class="lb" x="671" y="275" text-anchor="middle">Banco · até 5</text>
+   <text x="671" y="200" text-anchor="middle" fill="#93a0b2" style="fill:#93a0b2;font-size:13px">gera 1 Espírito cada</text>
+   <text x="671" y="440" text-anchor="middle" style="fill:#93a0b2;font-size:13px">gera 1 Espírito cada</text>
+   <text class="lb" x="44" y="128">Linha · 5 lugares</text>
+   <text class="lb" x="44" y="356" style="fill:#fff">Linha · 5 lugares</text>
+   <text class="lb" x="336" y="76">Zona do Goleiro</text>
+   <text class="lb" x="336" y="406">Zona do Goleiro</text>
+   <text x="288" y="352" text-anchor="middle" style="font-size:13px;fill:#cfe9ff">deitado</text>
+  </svg>
+  <figcaption class="legend"><span><i style="background:#43c6ff"></i>Você</span><span><i style="background:#e5484d"></i>Adversário</span><span>Carta virada de lado = jogador deitado (já participou de um combate)</span></figcaption>
+ </figure>
+</header>
+
+<div class="wrap">
+ <nav class="side" aria-label="Índice">
+  <div class="search">
+   <svg viewBox="0 0 24 24" fill="none" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg>
+   <input id="q" type="text" enterkeyhint="search" placeholder="Buscar nas regras…" aria-label="Buscar nas regras" autocomplete="off">
+   <button id="clr" class="hide" aria-label="Limpar busca">×</button>
+  </div>
+  <div class="count" id="cnt" aria-live="polite"></div>
+  <div class="chips" id="chips"><a href="#visao-geral"><b>1</b>Visão geral</a><a href="#montagem-do-deck"><b>2</b>Montagem do deck</a><a href="#tipos-de-carta"><b>3</b>Tipos de carta</a><a href="#elementos"><b>4</b>Elementos</a><a href="#o-campo"><b>5</b>O campo</a><a href="#espirito-recurso"><b>6</b>Espírito (recurso)</a><a href="#estrutura-da-partida"><b>7</b>Estrutura da partida</a><a href="#sequencia-de-um-turno"><b>8</b>Sequência de um turno</a><a href="#tecnicas-taticas-e-treinadores"><b>9</b>Técnicas, Táticas e Treinadores</a><a href="#efeitos-negativos"><b>10</b>Efeitos negativos</a><a href="#fim-da-partida"><b>11</b>Fim da partida</a><a href="#primeiro-set"><b>12</b>Primeiro set</a></div>
+  <ul class="toc" id="toc"><li><a href="#visao-geral" data-s="visao-geral"><b>1</b>Visão geral</a></li><li><a href="#montagem-do-deck" data-s="montagem-do-deck"><b>2</b>Montagem do deck</a></li><li><a href="#tipos-de-carta" data-s="tipos-de-carta"><b>3</b>Tipos de carta</a><ul><li><a href="#gatilhos-de-habilidade-dos-jogadores" data-s="tipos-de-carta">Gatilhos de habilidade dos jogadores</a></li><li><a href="#regras-gerais-de-habilidades" data-s="tipos-de-carta">Regras gerais de habilidades</a></li></ul></li><li><a href="#elementos" data-s="elementos"><b>4</b>Elementos</a></li><li><a href="#o-campo" data-s="o-campo"><b>5</b>O campo</a></li><li><a href="#espirito-recurso" data-s="espirito-recurso"><b>6</b>Espírito (recurso)</a></li><li><a href="#estrutura-da-partida" data-s="estrutura-da-partida"><b>7</b>Estrutura da partida</a></li><li><a href="#sequencia-de-um-turno" data-s="sequencia-de-um-turno"><b>8</b>Sequência de um turno</a></li><li><a href="#tecnicas-taticas-e-treinadores" data-s="tecnicas-taticas-e-treinadores"><b>9</b>Técnicas, Táticas e Treinadores</a></li><li><a href="#efeitos-negativos" data-s="efeitos-negativos"><b>10</b>Efeitos negativos</a></li><li><a href="#fim-da-partida" data-s="fim-da-partida"><b>11</b>Fim da partida</a></li><li><a href="#primeiro-set" data-s="primeiro-set"><b>12</b>Primeiro set</a></li></ul>
+ </nav>
+ <main id="main">
+<section class="sec" id="visao-geral"><h2><b>1</b>Visão geral</h2>
+<p>Um jogo de cartas para dois jogadores, em que cada partida é um jogo de futebol em <strong>2 tempos</strong>. Para marcar um gol, o atacante precisa <strong>furar a defesa</strong> (combate entre jogadores na linha) e depois <strong>vencer o goleiro</strong> (duelo final). Não há aleatoriedade nos combates: tudo se resolve com números, técnicas e o desgaste dos jogadores, o que abre espaço para leitura do oponente.</p>
+<p>Vence quem marcar mais gols ao fim do 2º tempo. Em caso de empate, vai à prorrogação.</p>
+</section>
+<section class="sec" id="montagem-do-deck"><h2><b>2</b>Montagem do deck</h2>
+<ul><li>Deck único de <strong>41 cartas</strong>.</li><li><strong>1 Goleiro no mínimo.</strong> O deck pode ter mais de um Goleiro, com até <strong>3 cópias de cada</strong>, como qualquer outra carta. O jogador escolhe o <strong>Goleiro inicial</strong>; os demais são embaralhados no deck. Todos os Goleiros contam entre as 41 cartas.</li><li>Cópias por carta: até <strong>3</strong> de cada carta (Jogadores, Goleiros, Técnicas, Táticas e Treinadores).</li><li><strong>Limite por nome:</strong> o deck pode ter cartas <strong>diferentes</strong> com o mesmo nome, mas a soma das cópias de um mesmo nome é no máximo <strong>3</strong>. Ex.: 2x Shuya Goenji de custo 3 e 1x Shuya Goenji de custo 5.</li><li>Não há mínimo de jogadores por posição: a posição define quem pode atacar e quem pode bloquear.</li><li>Escala numérica: <strong>Pontos de Batalha (PB)</strong> de 100 a 1200 (100 é fraquíssimo, como Kakeru Megane; 1000 é um craque de nível mundial, como Edgar) e <strong>Pontos de Fôlego (PF)</strong> em centenas, a partir de 100. <strong>Todos os valores do jogo são sempre em centenas</strong> (PB, PF, desgaste do Goleiro, custos de PF das Técnicas). O PF é o desgaste em PB que o jogador sofre ao participar de um combate.</li><li><strong>PB médio por custo de jogador (estimativa, não obrigação):</strong> custo 1 = 200; custo 2 = 200 a 400; custo 3 = 400 a 600; custo 4 = 600 a 800; custo 5 = 800 a 1000; custo 6 = 1000 ou mais (máximo 1200).</li><li><strong>Custo de escalação</strong> dos jogadores: de <strong>1 a 6</strong> de Espírito. As Técnicas não custam Espírito: custam <strong>PF</strong>.</li><li><strong>Raridades:</strong> Comum, Incomum e Rara.</li></ul>
+</section>
+<section class="sec" id="tipos-de-carta"><h2><b>3</b>Tipos de carta</h2>
+<ul><li><strong>Jogador:</strong> posição (Atacante, Meio-campo ou Defensor), elemento, escola/time, PB, PF e custo de escalação (1 a 6). Algumas cartas têm 2 posições (ex.: Meio/Atacante), mais versáteis, porém mais fracas ou caras.</li><li><strong>Goleiro:</strong> o deck tem 1 ou mais, com até 3 cópias de cada. O Goleiro inicial entra <strong>gratuitamente</strong> na Zona do Goleiro antes do 1º turno e não conta entre as 5 cartas da mão inicial. Tem PB base (ex.: 500) e <strong>PF</strong> (geralmente 100), que é o seu desgaste por defesa. Sofre desgaste ao defender chutes e ao usar Técnicas de Defesa. <strong>Nunca é atordoado</strong> e nunca vai ao descarte por desgaste.<ul><li><strong>Substituir o Goleiro:</strong> um Goleiro da mão só pode substituir o Goleiro atual por meio de um efeito de Técnica, Tática, Treinador ou habilidade, nunca por conta própria. O Goleiro substituído vai à pilha de descarte, e o novo entra com os PB cheios (valor original da carta).</li><li>Ao sofrer um gol, seus PB voltam ao valor original no fim do turno.</li><li>Goleiros <strong>não têm custo de Espírito</strong>.</li></ul></li><li><strong>Técnica Hissatsu:</strong> ver 2.9.</li><li><strong>Tática:</strong> efeito que dura até o fim do turno atual.</li><li><strong>Treinador:</strong> só pode ser colocado no banco, onde <strong>ocupa uma vaga</strong> e <strong>não gera Espírito</strong>. Não entra em campo. Tem efeitos no banco ou ao ser descartado.</li></ul>
+<h3 id="gatilhos-de-habilidade-dos-jogadores">Gatilhos de habilidade dos jogadores</h3>
+<ul><li><strong>[Entrada]</strong> Quando este jogador for escalado ao campo (do banco ou da mão), [efeito]. Ex.: "[Entrada] Escolha 1 jogador seu em campo. Ele ganha +100 de PB até o fim do turno."</li><li><strong>[Banco]</strong> Enquanto este jogador estiver no banco, [efeito]. Ex.: "[Banco] Seus jogadores Vermelhos custam 1 a menos para escalar."</li><li><strong>[Descarte]</strong> Quando este jogador for descartado da mão ou do banco, por custo ou por efeito de carta, [efeito]. Sair do jogo por PB zerados não conta como descarte.</li><li><strong>[Atordoado]</strong> Quando os PB deste jogador chegarem a zero ou menos (ele sai do jogo e vai ao descarte), [efeito]. Só ativa [Atordoado], não [Descarte]. Ex.: "[Atordoado] Ganhe 1 Espírito."</li><li><strong>[Contínuo]</strong> Enquanto este jogador estiver em campo, [efeito]. Ex.: "[Contínuo] Seus jogadores adjacentes ganham +100 de PB."</li><li><strong>[Sinergia: critério]</strong> Se houver [condição] entre os jogadores adjacentes, [bônus]. Ex.: "[Sinergia: Raimon] Se houver um jogador de Raimon adjacente, este jogador ganha +100 de PB até o fim do turno."</li><li><strong>[Posição extra]</strong> Neste turno, este jogador age como [posição]. Ex.: "[Posição extra] Pague 1 Espírito: este jogador age como Meio-campo até o fim do turno."</li><li><strong>[Palavra-chave: valor]</strong> Habilidade com nome e valor, que vale de forma automática na fase indicada. Ex.: "[Artilheiro: 300] &lt;Fase de Chute&gt; Quando este jogador estiver chutando, ele ganha +300 PB até o fim do Duelo final."</li><li><strong>[Ativar: Nome]</strong> Habilidade ativada pelo dono. O custo vem antes dos dois pontos e o efeito depois. Ex.: "[Ativar: Furacão de Fogo] &lt;Fase de Chute&gt; Descarte 1 carta: este jogador ganha +300 PB até o fim do Duelo final. Uma vez por turno."</li></ul>
+<aside class="note">Notação: <code>[Ativar: Nome]</code> e <code>&lt;Fase&gt;</code> ficam <strong>apenas como exemplos</strong>, não como notação oficial obrigatória (decisão do usuário). Nomes de habilidade iguais a nomes de cartas ou técnicas são permitidos.</aside>
+<h3 id="regras-gerais-de-habilidades">Regras gerais de habilidades</h3>
+<ul><li>Cada texto de carta diz se o efeito é obrigatório ou opcional ("você pode").</li><li>A duração de qualquer bônus ou penalidade vem <strong>sempre escrita na carta</strong>.</li><li><strong>&lt;Fase&gt;:</strong> o texto pode indicar a fase em que a habilidade vale ou pode ser usada (Fase de Compra, Fase de Preparação, Fase de Ataque, Fase de Chute ou Fase Final). Sem indicação, vale em qualquer fase.</li><li><strong>Habilidades ativadas</strong> entram na pilha de resposta como as Técnicas. O limite de uso (ex.: "uma vez por turno") vem escrito na carta.</li><li>Descartar uma carta da mão como custo ativa o [Descarte] dela, mas nunca o [Atordoado].</li><li>Recursos que as habilidades podem gerar: PB temporário (+100 a +300), recuperação de PB perdidos, Espírito extra (+1 imediato), compra de cartas (até 1 por habilidade), busca de um jogador específico no deck e recuperação de uma carta do descarte.</li><li>Efeitos específicos também são permitidos: trocar de posição, trocar dois jogadores de lugar na linha, reduzir o PB temporário dos adversários, descartar cartas da mão do oponente e impedir o oponente de usar Técnicas. Efeitos disruptivos são permitidos em qualquer raridade, mas devem ser leves (ex.: descartar 1 carta aleatória, impedir só 1 Técnica).</li></ul>
+</section>
+<section class="sec" id="elementos"><h2><b>4</b>Elementos</h2>
+<p>Quatro elementos, identificados apenas pela cor. Não há ciclo de vantagem.</p>
+<div class="scroll"><table class="elem"><thead><tr><th>Elemento</th><th>Cor principal</th><th>Cor escura</th></tr></thead><tbody><tr><td><span class="sw" style="--c:#D64545"></span>Vermelho</td><td><span class="chip" style="--c:#D64545"></span><code>#D64545</code></td><td><span class="chip" style="--c:#6E1C1C"></span><code>#6E1C1C</code></td></tr><tr><td><span class="sw" style="--c:#3B7DD8"></span>Azul</td><td><span class="chip" style="--c:#3B7DD8"></span><code>#3B7DD8</code></td><td><span class="chip" style="--c:#16407D"></span><code>#16407D</code></td></tr><tr><td><span class="sw" style="--c:#3FAE5A"></span>Verde</td><td><span class="chip" style="--c:#3FAE5A"></span><code>#3FAE5A</code></td><td><span class="chip" style="--c:#17532A"></span><code>#17532A</code></td></tr><tr><td><span class="sw" style="--c:#8A56C9"></span>Roxo</td><td><span class="chip" style="--c:#8A56C9"></span><code>#8A56C9</code></td><td><span class="chip" style="--c:#3F1F6C"></span><code>#3F1F6C</code></td></tr></tbody></table></div>
+<ul><li>Elementos e escolas aparecem de duas formas:<ol><li><strong>Requisitos de técnica:</strong> as técnicas exigem jogadores de certos elementos <strong>deitados</strong> (participando do combate do seu lado). O Espírito é genérico e não tem cor.</li><li><strong>Sinergia de vizinhança:</strong> só ativa quando há um jogador com efeito relacionado entre os adjacentes. Nos demais casos, os PB só se somam.</li></ol></li></ul>
+</section>
+<section class="sec" id="o-campo"><h2><b>5</b>O campo</h2>
+<p>Cada jogador tem: uma <strong>linha de 5 lugares</strong>, <strong>1 Zona do Goleiro</strong> e <strong>1 Banco</strong> com até <strong>5</strong> lugares.</p>
+<ul><li><strong>Posições e funções:</strong> só Atacantes e Meio-campos podem iniciar um ataque, e só Defensores e Meio-campos podem bloquear. O mesmo vale para os ajudantes adjacentes. Cartas com 2 posições têm as duas funções. Efeitos de cartas podem permitir agir como outra posição enquanto durar o efeito.</li><li><strong>Nomes repetidos:</strong> só pode haver 1 jogador com o mesmo nome entre a linha e o banco, mesmo que sejam cartas diferentes. Uma cópia na mão só pode ser jogada quando a outra tiver saído do jogo.</li><li><strong>Deitar e levantar:</strong> um jogador <strong>deitado</strong> (virado de lado) já participou de um combate e não pode atacar nem bloquear. Ele se levanta no início do próximo turno do seu dono. Só jogadores deitados sofrem desgaste de PF. <strong>Adjacentes</strong> são os jogadores imediatamente à esquerda e à direita.</li></ul>
+</section>
+<section class="sec" id="espirito-recurso"><h2><b>6</b>Espírito (recurso)</h2>
+<ul><li>Cada jogador começa a partida com <strong>1 Espírito</strong>.</li><li>Jogadores são baixados da mão ao <strong>banco gratuitamente</strong>, até 5 lugares. O Treinador também ocupa um lugar.</li><li>Cada jogador no banco gera <strong>1 Espírito</strong> na <strong>Fase de Preparação do próprio turno</strong>, inclusive no turno pacífico, <strong>antes</strong> de novos jogadores serem baixados ao banco. No turno do oponente não gera Espírito. O que sobra <strong>acumula</strong>, com <strong>teto de 8 Espírito</strong> (fixado após simulações).</li><li>Treinadores no banco não geram Espírito.</li><li>Um jogador que vai ao campo deixa de gerar Espírito. <strong>Tensão central do jogo:</strong> poder em campo contra economia no banco.</li><li>O Espírito é usado <strong>exclusivamente</strong> para escalar jogadores (custo 1 a 6), ativar Táticas e pagar efeitos de habilidades. <strong>Técnicas Hissatsu não custam Espírito.</strong></li><li>A escalação ao campo, do banco ou direto da mão, só acontece na Fase de Preparação do próprio turno.</li><li>Jogadores em campo <strong>não voltam ao banco</strong> durante um tempo (só no intervalo ou por efeito de carta), e um lugar ocupado da linha não aceita outro jogador.</li><li>No <strong>intervalo</strong>, o Espírito acumulado zera, cada jogador reorganiza banco e campo livremente, e todos os jogadores deitados se levantam.</li></ul>
+</section>
+<section class="sec" id="estrutura-da-partida"><h2><b>7</b>Estrutura da partida</h2>
+<ul><li><strong>Preparação inicial:</strong> sorteio define quem inicia. Cada jogador começa com <strong>1 Espírito</strong> e compra <strong>5 cartas</strong> (o Goleiro inicial não conta; os outros Goleiros são embaralhados no deck antes da compra).</li><li><strong>Duração:</strong> 2 tempos de <strong>7 turnos</strong> (14 turnos). O 1º turno de cada tempo é <strong>pacífico</strong> (sem ataque), seguido de 6 turnos de ataque alternados, com <strong>3 ataques para cada jogador</strong> por tempo:<ul><li>1º tempo: turno 1 pacífico (A), depois B, A, B, A, B, A.</li><li>2º tempo: quem começou o 1º tempo joga em segundo: turno 1 pacífico (B), depois A, B, A, B, A, B.</li></ul></li><li><strong>Turno:</strong> 5 fases, nesta ordem: <strong>Fase de Compra, Fase de Preparação, Fase de Ataque, Fase de Chute e Fase Final</strong>. No turno pacífico só há Compra, Preparação e Final. A Fase de Chute só acontece se o ataque for bem-sucedido.</li><li><strong>Limite de mão:</strong> 8 cartas, conferido na Fase Final do próprio turno. O jogador descarta, à sua escolha, até ficar com 8 ou menos (esse descarte não tem importância para gatilhos).</li></ul>
+</section>
+<section class="sec" id="sequencia-de-um-turno"><h2><b>8</b>Sequência de um turno</h2>
+<ol><li><strong>Fase de Compra:</strong> os dois jogadores compram 1 carta, e o jogador ativo <strong>levanta</strong> seus jogadores deitados.</li><li><strong>Fase de Preparação:</strong> o jogador ativo, nesta ordem, gera Espírito (1 por jogador já no banco), baixa jogadores ao banco gratuitamente, escala jogadores à linha (pagando Espírito) e pode jogar Táticas. Quem defende só pode jogar Táticas. No turno pacífico, segue direto para a Fase Final.</li><li><strong>Fase de Ataque</strong> (da Declaração até a Resolução):<ul><li><strong>Declaração do ataque:</strong> o atacante <strong>deita</strong> um Atacante ou Meio-campo em pé (o <strong>atacante principal</strong>) e pode deitar também os adjacentes que sejam Atacantes ou Meio-campos para ajudar. Sem nenhum Atacante ou Meio-campo em pé, o ataque é perdido.</li><li><strong>Bloqueio:</strong> o defensor pode <strong>recusar</strong> o bloqueio ou <strong>deitar</strong> um Defensor ou Meio-campo em pé para bloquear, podendo deitar também os adjacentes que sejam Defensores ou Meio-campos.</li><li><strong>Combate:</strong> total de PB do ataque contra total de PB do bloqueio. Técnicas de Ataque e de Bloqueio e habilidades ativadas entram numa <strong>pilha de resposta</strong>: os jogadores alternam até os dois passarem; o atacante age primeiro. As Técnicas custam PF (subtraídos na Fase Final), e seus requisitos só podem ser cumpridos por jogadores deitados (ou pelo Goleiro, quando a carta permitir).</li><li><strong>Resolução:</strong> maior total vence. Se o atacante perder, não há Fase de Chute. Se vencer, ou se o bloqueio foi recusado, o ataque é bem-sucedido.</li></ul></li><li><strong>Fase de Chute</strong> (só se o ataque for bem-sucedido):<ul><li><strong>Chute:</strong> qualquer jogador deitado no ataque pode ser o <strong>chutador</strong>. O PB do chute é só o PB do chutador, mais Técnicas de Chute.</li><li><strong>Duelo final:</strong> PB do chutador contra os PB atuais do Goleiro, com Técnicas de Chute e de Defesa e habilidades ativadas na pilha, nas mesmas regras do combate. Se o chutador vencer, <strong>é gol</strong>.</li></ul></li><li><strong>Fase Final:</strong><ul><li><strong>Desgaste dos jogadores de linha:</strong> todo jogador deitado que participou de ataque ou defesa subtrai dos PB atuais o seu PF mais o custo de PF de todas as Técnicas que ativou no turno. Com PB zero ou menos, sai do jogo, vai ao descarte e ativa [Atordoado]. Pode-se ativar uma Técnica mesmo que o custo vá zerar os PB. O desgaste acontece uma única vez por combate.</li><li><strong>Desgaste do Goleiro:</strong> sempre que defende um chute, subtrai dos PB o <strong>seu PF</strong> (geralmente 100, definido na carta) mais o custo de PF das Técnicas de Defesa usadas. Com 0 PB, continua na Zona do Goleiro.</li><li><strong>Reset após o gol:</strong> quando o Goleiro sofre gol, seus PB voltam ao valor original no fim do turno. PB perdidos pelo Goleiro <strong>não</strong> voltam no intervalo, só ao sofrer gol ou por efeito de carta.</li><li>PB perdidos só se recuperam por efeitos de cartas (Técnicas, Táticas e Treinadores).</li><li><strong>Limite de mão:</strong> o jogador ativo descarta até ficar com 8 cartas ou menos.</li></ul></li></ol>
+<p><strong>Empates — Chance de Ouro:</strong> quando a disputa de PB empata (no combate ou no duelo final do chute), acontece a fase <strong>Chance de Ouro</strong>:</p>
+<ol><li>Os dois jogadores revelam a carta do topo do próprio baralho.</li><li>Se a carta revelada for um <strong>Jogador</strong> ou uma <strong>Tática</strong>, o lado de quem revelou ganha <strong>custo da carta × 100 PB</strong> (ex.: Jogador de custo 3 = +300 PB). Goleiro e Treinador contam como Jogador, mas não têm custo: rendem <strong>+0 PB</strong>.</li><li>Se for uma <strong>Técnica</strong>, o lado de quem revelou ganha <strong>PB iguais ao custo</strong> da Técnica (ex.: Técnica de 300 PF = +300 PB).</li><li>O bônus vale só para esta disputa. As cartas reveladas vão para a pilha de descarte.</li><li>Se empatar de novo, repete-se a Chance de Ouro. Quem não tiver cartas no baralho ganha +0. Se nenhum dos dois tiver cartas, <strong>o defensor vence</strong>.</li></ol>
+</section>
+<section class="sec" id="tecnicas-taticas-e-treinadores"><h2><b>9</b>Técnicas, Táticas e Treinadores</h2>
+<p>Tipos de Técnica Hissatsu:</p>
+<ul><li><strong>Ataque:</strong> soma PB ao ataque no combate.</li><li><strong>Bloqueio:</strong> soma PB ao bloqueio no combate.</li><li><strong>Chute:</strong> soma PB no chute.</li><li><strong>Defesa:</strong> reforça o Goleiro no duelo final. O Goleiro paga o custo de PF.</li><li><strong>Combinação:</strong> exige 2 ou mais jogadores deitados que cumpram os requisitos da carta; efeito forte. Salvo indicação, o custo de PF é pago pelo jogador principal do combate. É a única forma de o Goleiro participar do ataque (a carta precisa dizer); participar não tem custo e ele continua defendendo.</li></ul>
+<p>Todas as Técnicas têm custo em <strong>PF</strong>, sempre em centenas e <strong>sem teto</strong> (ex.: 100, 200, 300 PF), e <strong>não custam Espírito</strong>. O custo é subtraído no fim do turno dos PB de quem ativou. Requisitos de elemento são cumpridos pelos jogadores deitados ou pelo Goleiro (Técnicas de Defesa).</p>
+<ul><li><strong>Táticas:</strong> duram até o fim do turno atual. Cada Tática diz quando pode ser jogada e quanto Espírito custa.</li><li><strong>Treinadores:</strong> ficam no banco, ocupam uma vaga, não geram Espírito e não entram em campo. Têm efeitos no banco ou quando descartados. Um Treinador só sai do banco sendo substituído por outra carta, e só se não houver espaço livre no banco. O [Descarte] dele não ativa quando é substituído.</li></ul>
+</section>
+<section class="sec" id="efeitos-negativos"><h2><b>10</b>Efeitos negativos</h2>
+<p>Efeitos negativos são efeitos que uma carta aplica <strong>contra o adversário</strong> ou contra os jogadores dele. Valem só pelo tempo escrito na carta; quando esse tempo acaba, tudo volta ao normal. Se a carta não disser a duração, o efeito vale até o fim da fase em que foi aplicado.</p>
+<ul><li><strong>Esgotamento (verbo "esgote"):</strong> os PB do jogador alvo <strong>passam a valer 0</strong> pelo tempo descrito na carta (ex.: Subjulgar e Terremoto: durante a fase de combate atual).<ul><li>O jogador <strong>continua em campo</strong> e continua participando do ataque ou da defesa; só a força dele deixa de contar. Os bônus que o próprio jogador daria a si mesmo também ficam em 0; Técnicas jogadas pelo lado dele continuam somando ao total normalmente.</li><li>Ele <strong>não</strong> vai ao descarte e <strong>não</strong> ativa [Atordoado]: os PB reais dele não mudam; eles só "contam como 0" enquanto o efeito durar.</li><li>O desgaste (PF e custo de Técnicas) acontece normalmente no fim do combate, calculado sobre os PB reais.</li><li>Atenção à diferença: <strong>Esgotamento</strong> é temporário e vem de um efeito; <strong>[Atordoado]</strong> é o gatilho de quando os PB reais chegam a zero e o jogador sai do jogo.</li></ul></li><li><strong>Descarte forçado:</strong> o adversário descarta cartas da mão (ex.: Zona Mortal, Impulso Duplo). Se a carta disser "aleatoriamente" (ex.: Shuichiro Domen, Escâner Defensivo), a carta é sorteada; caso contrário, <strong>quem descarta escolhe</strong>. Se a mão tiver menos cartas que o pedido, descarta o que tiver.</li><li><strong>Bloqueio de cartas:</strong> o adversário não pode jogar mais cartas (Técnicas e Táticas) durante o tempo indicado (ex.: Deslize Mortal: até o fim da fase). Habilidades já em campo continuam podendo ser ativadas, salvo se a carta disser o contrário.</li><li><strong>Bloqueio de habilidades do Goleiro:</strong> o Goleiro adversário não pode ativar habilidades que tenham custo durante o tempo indicado (ex.: Zona Mortal). Habilidades sem custo e Técnicas de Defesa continuam permitidas.</li><li><strong>Penalidades de PB:</strong> reduções temporárias dos PB do adversário ou do próprio lado (ex.: "−100 PB durante esta fase"). O total de um lado no combate nunca fica abaixo de 0.</li><li><strong>Proteção contra alvo:</strong> um jogador com o texto "seu adversário não pode escolher este jogador como alvo" (ex.: Jin Kageno) não pode ser escolhido por efeitos negativos como o Esgotamento.</li><li><strong>Remoção:</strong> efeitos que dizem "remova quaisquer efeitos negativos" (ex.: Trovão Trovão Explode!!!) cancelam na hora todos os efeitos negativos ativos sobre o seu lado: Esgotamento, bloqueios e penalidades de PB. Cartas já descartadas não voltam.</li><li><strong>Acúmulo:</strong> efeitos negativos diferentes se somam. O mesmo jogador esgotado duas vezes continua com PB 0 (não fica negativo).</li></ul>
+</section>
+<section class="sec" id="fim-da-partida"><h2><b>11</b>Fim da partida</h2>
+<p>Vence quem tiver mais gols ao fim do 2º tempo. Empate: <strong>prorrogação</strong> por rodadas completas (os dois atacam 1 vez; vence quem marcar enquanto o outro não marca). Repete-se até haver vencedor. Quem ataca primeiro em cada rodada é sorteado.</p>
+</section>
+<section class="sec" id="primeiro-set"><h2><b>12</b>Primeiro set</h2>
+<ul><li>Lançamento com <strong>2 Starter Decks</strong> e nenhum booster: <strong>Raimon</strong> (elemento prioritário <strong>Vermelho</strong>) e <strong>Instituto Imperial</strong> (elemento prioritário <strong>Roxo</strong>).</li><li>Raridades Comum, Incomum e Rara.</li><li>Composição prevista de cada deck (41 cartas): 1 Goleiro, 20 Jogadores, 15 Técnicas e 5 Treinadores, com cópias. Sem Táticas. <em>(Com a regra de vários Goleiros, a composição dos starters ainda será redefinida pelo usuário.)</em></li></ul>
+</section>
+  <p class="empty hide" id="none">Nenhuma regra encontrada para essa busca. Tente outra palavra, como "Espírito" ou "chute".</p>
+ </main>
+</div>
+<footer>Super Onze TCG · Livro de Regras v0.6 · atualizado em 10 de dezembro de 2026</footer>
+<button class="top" id="top" aria-label="Voltar ao topo">↑</button>
+
+<script>
+{
+const $=s=>document.querySelector(s), secs=[...document.querySelectorAll('.sec')];
+const norm=s=>s.normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase();
+const orig=new Map(secs.map(s=>[s,s.innerHTML]));
+const q=$('#q'), clr=$('#clr'), cnt=$('#cnt');
+function mark(el,nq){
+  const w=document.createTreeWalker(el,NodeFilter.SHOW_TEXT), nodes=[];let n,hits=0;
+  while(n=w.nextNode())nodes.push(n);
+  for(const t of nodes){
+    const txt=t.nodeValue, nt=norm(txt);let i=nt.indexOf(nq);if(i<0)continue;
+    const f=document.createDocumentFragment();let last=0;
+    while(i>=0){f.append(txt.slice(last,i));const m=document.createElement('mark');m.textContent=txt.slice(i,i+nq.length);f.append(m);hits++;last=i+nq.length;i=nt.indexOf(nq,last)}
+    f.append(txt.slice(last));t.replaceWith(f);
+  }
+  return hits;
+}
+function run(){
+  const v=q.value.trim(), nq=norm(v);clr.classList.toggle('hide',!v);
+  try{sessionStorage.setItem('so-q',v)}catch(e){}
+  let total=0,shown=0;
+  for(const s of secs){
+    s.innerHTML=orig.get(s);
+    if(nq.length<2){s.classList.remove('hide');continue}
+    const blocks=[...s.children].filter(c=>c.tagName!=='H2');
+    let h=0;
+    for(const b of blocks){const k=mark(b,nq);b.classList.toggle('hide',!k&&b.tagName!=='H3');h+=k}
+    h+=mark(s.querySelector('h2'),nq);
+    if(h){for(const b of s.querySelectorAll('h3')){let x=b.nextElementSibling,any=false;while(x&&x.tagName!=='H3'){if(!x.classList.contains('hide'))any=true;x=x.nextElementSibling}b.classList.toggle('hide',!any&&!b.querySelector('mark'))}}
+    s.classList.toggle('hide',!h);total+=h;if(h)shown++;
+  }
+  document.querySelectorAll('.toc a,.chips a').forEach(a=>{const s=document.getElementById(a.dataset.s||a.hash.slice(1));a.classList.toggle('dim',nq.length>=2&&s&&s.classList.contains('hide'))});
+  $('#none').classList.toggle('hide',!(nq.length>=2&&!total));
+  cnt.textContent=nq.length>=2?(total?`${total} ocorrência${total>1?'s':''} em ${shown} seç${shown>1?'ões':'ão'}`:'Nada encontrado'):'';
+}
+let tm;q.addEventListener('input',()=>{clearTimeout(tm);tm=setTimeout(run,120)});
+q.addEventListener('keydown',e=>{if(e.key==='Escape'){q.value='';run()}if(e.key==='Enter'){const m=document.querySelector('main mark');m&&m.scrollIntoView({block:'center'})}});
+clr.addEventListener('click',()=>{q.value='';run();q.focus()});
+document.addEventListener('keydown',e=>{if(e.key==='/'&&document.activeElement!==q){e.preventDefault();q.focus()}});
+try{const v=sessionStorage.getItem('so-q');if(v){q.value=v;run()}}catch(e){}
+// seção ativa
+const links=[...document.querySelectorAll('.toc>li>a,.chips a')];
+const io=new IntersectionObserver(es=>{for(const e of es)if(e.isIntersecting){const id=e.target.id;links.forEach(a=>a.classList.toggle('on',a.hash==='#'+id));const c=document.querySelector('.chips a.on');if(c&&getComputedStyle($('#chips')).display!=='none')c.scrollIntoView({block:'nearest',inline:'center'})}},{rootMargin:'-20% 0px -70% 0px'});
+secs.forEach(s=>io.observe(s));
+const top=$('#top');addEventListener('scroll',()=>top.classList.toggle('show',scrollY>700),{passive:true});
+top.addEventListener('click',()=>scrollTo({top:0}));
+const go=()=>{const h=location.hash.slice(1);const el=h&&document.getElementById(h);if(el)el.scrollIntoView()};
+addEventListener('hashchange',go);if(location.hash)setTimeout(go,60);
+}
+</script>
+</body>
+</html>

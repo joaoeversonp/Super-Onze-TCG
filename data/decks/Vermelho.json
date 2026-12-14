@@ -1,0 +1,128 @@
+{
+  "formato": "super-onze-tcg/deck",
+  "versao": 1,
+  "nome": "Vermelho",
+  "goleiroInicial": "cmx5g2a5xm6c",
+  "cartas": [
+    {
+      "id": "cmx5g2a5xm6c",
+      "nome": "Mamoru Endo",
+      "copias": 1
+    },
+    {
+      "id": "cmx6h11xrlgz",
+      "nome": "Asuka Domon",
+      "copias": 2
+    },
+    {
+      "id": "cmx6ge0p7dg2",
+      "nome": "Jin Kageno",
+      "copias": 2
+    },
+    {
+      "id": "cmx6ghxz72rz",
+      "nome": "Shinichi Handa",
+      "copias": 2
+    },
+    {
+      "id": "cmx61b29xglt",
+      "nome": "Ichirota Kazemaru",
+      "copias": 2
+    },
+    {
+      "id": "cmx5fncxivm5",
+      "nome": "Ryugo Someoka",
+      "copias": 2
+    },
+    {
+      "id": "cmx6gni00qxe",
+      "nome": "Ayumu Shorinji",
+      "copias": 2
+    },
+    {
+      "id": "cmx6fzxber9v",
+      "nome": "Heigoro Kabeyama",
+      "copias": 2
+    },
+    {
+      "id": "cmx6habqppwv",
+      "nome": "Shishido & Kurimatsu",
+      "copias": 2
+    },
+    {
+      "id": "cmx6fnc9rhs3",
+      "nome": "Shuya Goenji",
+      "copias": 2
+    },
+    {
+      "id": "cmx6pplbj92c",
+      "nome": "O Muro",
+      "copias": 2
+    },
+    {
+      "id": "cmx9a81d36x6",
+      "nome": "Impacto Dragão",
+      "copias": 2
+    },
+    {
+      "id": "cmxek4edc5p9",
+      "nome": "Giro Atômico",
+      "copias": 2
+    },
+    {
+      "id": "cmx5fajp5n7w",
+      "nome": "Shuya Goenji",
+      "copias": 1
+    },
+    {
+      "id": "cmx6glztx5uv",
+      "nome": "Kusuke Matsuno",
+      "copias": 2
+    },
+    {
+      "id": "cmx97kak2opy",
+      "nome": "Super Redemoinho",
+      "copias": 2
+    },
+    {
+      "id": "cmxfdxw1jten",
+      "nome": "Avanço Escaldante",
+      "copias": 2
+    },
+    {
+      "id": "cmx99yf66vqk",
+      "nome": "Defesa Tripla",
+      "copias": 1
+    },
+    {
+      "id": "cmx6muvpf7jr",
+      "nome": "Furacão de Fogo",
+      "copias": 2
+    },
+    {
+      "id": "cmx99jsgd5db",
+      "nome": "Furacão Dragão",
+      "copias": 1
+    },
+    {
+      "id": "cmx9tn9ond30",
+      "nome": "Relâmpago Um",
+      "copias": 1
+    },
+    {
+      "id": "cmx9txtk2uvq",
+      "nome": "Gol Relâmpago Um",
+      "copias": 1
+    },
+    {
+      "id": "cmx6oc9hfpd1",
+      "nome": "Mão Fantasma",
+      "copias": 2
+    },
+    {
+      "id": "cmx9sxgewcwo",
+      "nome": "Gol Relâmpago",
+      "copias": 1
+    }
+  ]
+}

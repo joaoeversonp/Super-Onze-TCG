@@ -1,0 +1,690 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Editor de cartas — Super Onze TCG</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Barlow:wght@400;500;600&display=swap">
+<style>
+:root{--bg:#f2efeb;--panel:#fff;--ink:#1e1b19;--mut:#6c655f;--line:#d8d2cb;--acc:#c23b2a;--accink:#fff;--sel:#c23b2a;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#151312;--panel:#201d1b;--ink:#f3efea;--mut:#a69f98;--line:#3a3532;--acc:#ee6a56;--accink:#1a0d0a;--sel:#ee6a56}}
+:root[data-theme="dark"]{--bg:#151312;--panel:#201d1b;--ink:#f3efea;--mut:#a69f98;--line:#3a3532;--acc:#ee6a56;--accink:#1a0d0a;--sel:#ee6a56}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*,*::before,*::after{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 15px/1.45 Barlow,system-ui,-apple-system,"Segoe UI",sans-serif}
+.wrap{max-width:1040px;margin:0 auto;padding:20px 16px 48px}
+h1{font:700 28px/1.1 "Barlow Condensed","Arial Narrow",sans-serif;margin:0 0 4px}
+.sub{color:var(--mut);margin:0 0 18px}
+.grid{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:20px;align-items:start}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:16px}
+.row{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+label{display:block;font-weight:600;font-size:13px;margin:0 0 4px}
+.f{margin-bottom:12px}
+input[type=text],input[type=number],select,textarea{width:100%;font:inherit;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:8px 10px}
+textarea{min-height:92px;resize:vertical}
+input:focus-visible,select:focus-visible,textarea:focus-visible,button:focus-visible{outline:2px solid var(--sel);outline-offset:2px}
+.up{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.up input[type=file]{font-size:13px;max-width:100%}
+button{font:600 14px Barlow,sans-serif;border-radius:6px;border:1px solid var(--line);background:var(--panel);color:var(--ink);padding:8px 14px;cursor:pointer}
+button.pri{background:var(--acc);border-color:var(--acc);color:var(--accink)}
+button.sm{padding:4px 10px;font-size:12px}
+.bar{display:flex;gap:8px;flex-wrap:wrap;margin-top:6px}
+.msg{min-height:20px;margin-top:8px;font-size:13px;color:var(--mut)}
+.prev{position:sticky;top:12px}
+.hint{font-size:12px;color:var(--mut);margin:8px 0 0}
+h2{font:700 20px/1.2 "Barlow Condensed","Arial Narrow",sans-serif;margin:28px 0 10px}
+.list{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:12px}
+.th{background:var(--panel);border:2px solid var(--line);border-radius:10px;padding:8px;text-align:left;display:block;width:100%}
+.th.on{border-color:var(--sel)}
+.th span{display:block;margin-top:6px;font-size:13px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.empty{color:var(--mut)}
+.fb{display:flex;gap:6px;flex-wrap:wrap;margin:0 0 12px}.fb button{padding:4px 12px;font-size:13px;border-radius:999px}.fb button.on{background:var(--acc);border-color:var(--acc);color:var(--accink)}.gh{font:700 16px/1.2 "Barlow Condensed","Arial Narrow",sans-serif;margin:18px 0 8px}.gh:first-child{margin-top:4px}
+.cw{container-type:inline-size;position:relative;aspect-ratio:63/88;width:100%}
+.card{position:absolute;inset:0;border-radius:5cqw;background:linear-gradient(165deg,var(--e),var(--d));box-shadow:inset 0 0 0 .8cqw var(--o_card),0 1cqw 3cqw rgba(0,0,0,.35);overflow:hidden;color:#fff;font-family:"Barlow Condensed","Arial Narrow",Impact,sans-serif}
+.gem{position:absolute}
+.gem i{position:absolute;inset:0;border-radius:50%;background:var(--e);border:.8cqw solid #fff;filter:brightness(1.12);overflow:hidden}
+.gem i.ic{background:none;border:0;border-radius:0;filter:none;overflow:visible}
+.gem i img{display:block;width:100%;height:100%;object-fit:contain}
+.gem{font-weight:700}
+.gem b{position:absolute;inset:0;display:grid;place-items:center;font-size:inherit;font-weight:inherit;font-style:inherit;color:inherit;-webkit-text-stroke:1.1cqw var(--o_cost);paint-order:stroke fill}
+
+.nm{position:absolute;display:grid;place-items:center;text-align:center;font-weight:700;line-height:1;-webkit-text-stroke:.9cqw var(--o_name);paint-order:stroke fill}
+.sn{position:absolute;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-align:center;font-weight:600;line-height:1.1;-webkit-text-stroke:.6cqw var(--o_school);paint-order:stroke fill}
+.cr{position:absolute}
+
+.cr img{display:block;width:100%;height:100%;object-fit:contain}
+.art img{display:block;width:100%;height:100%;object-fit:cover;pointer-events:none;user-select:none}
+#prev .art.has{cursor:grab;touch-action:none}
+#prev .art.has:active{cursor:grabbing}
+.adj{display:grid;grid-template-columns:90px minmax(0,1fr);gap:6px 10px;align-items:center;font-size:13px}
+.adj label{margin:0;font-weight:500}
+.cols{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px 12px}
+.cols label{display:flex;align-items:center;gap:8px;font-weight:500;margin:0;font-size:13px}
+.cols input{width:36px;height:28px;padding:0;border:1px solid var(--line);border-radius:4px;background:none;cursor:pointer}
+.lp{margin-top:12px;font-size:13px}.tg{display:flex;gap:8px;align-items:center;font-weight:600;margin:0}.lf{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;margin-top:6px}.lf label{font-weight:500;font-size:12px;margin:0}.lf input{padding:5px 6px}
+.art{position:absolute;background:rgba(0,0,0,.3);border:.7cqw solid var(--o_img);border-radius:2cqw;overflow:hidden;display:grid;place-items:center;font-size:3.6cqw;font-weight:500;opacity:.95}
+.tb{position:absolute;background:var(--o_tabP);color:var(--o_ttp);border-radius:2cqw 2cqw 0 0;display:grid;place-items:center;font-weight:700;white-space:nowrap;z-index:3}
+.tb.j{border-bottom-left-radius:2cqw}.tb:not(.j){border-bottom-right-radius:2cqw}
+
+
+
+.tb.j{background:var(--o_tabJ);color:var(--o_ttj)}
+#prev .lay{cursor:move!important;touch-action:none}
+.sel{outline:.5cqw dashed #19a7ff;outline-offset:.3cqw}
+.rh{position:absolute;right:.3cqw;bottom:.3cqw;width:3.4cqw;height:3.4cqw;background:#19a7ff;border:.4cqw solid #fff;border-radius:50%;cursor:nwse-resize;z-index:9}
+.ab{position:absolute;background:#fffaf0;color:#2a1d14;border-radius:2cqw;padding:2cqw 3cqw;font:500 3.8cqw/1.2 Barlow,system-ui,sans-serif;overflow:hidden;border:.6cqw solid var(--o_ab)}
+.ab b{color:inherit;font-weight:700}
+.st{position:absolute;color:#fff;font-weight:700;display:grid;place-items:center}
+.st b{font-size:inherit;font-weight:inherit;font-style:inherit;color:inherit;line-height:1;-webkit-text-stroke:1.1cqw var(--sk);paint-order:stroke fill}
+.st.p{--sk:var(--o_pow)}.st.s{--sk:var(--o_sup)}
+.st.p{justify-items:start}.st.s{justify-items:end}
+@media (max-width:820px){.grid{grid-template-columns:1fr}.prev{position:static;max-width:340px;margin:0 auto}}
+@media (prefers-reduced-motion:no-preference){button{transition:background .15s}}
+.tabs{display:flex;gap:4px;border-bottom:1px solid var(--line);margin:0 0 18px}.tabs button{border:0;border-bottom:3px solid transparent;border-radius:0;background:none;padding:10px 14px;color:var(--mut)}.tabs button.on{color:var(--ink);border-bottom-color:var(--acc)}
+.vb{display:inline-block;font-size:12px;font-weight:700;border-radius:4px;padding:0 5px;line-height:18px}.vb.ok{background:#1f7a3c;color:#fff}.vb.no{background:#b3261e;color:#fff}
+#list .th.pk{border-color:var(--acc);box-shadow:0 0 0 3px color-mix(in srgb,var(--acc) 35%,transparent)}#list .th{position:relative}#list .th.pk::after{content:"✓";position:absolute;top:6px;right:6px;width:26px;height:26px;border-radius:50%;background:var(--acc);color:var(--accink);display:grid;place-items:center;font-weight:700}
+button:disabled{opacity:.4;cursor:not-allowed}.vr{margin:0 0 16px}.vi{padding:8px 0;border-top:1px solid var(--line);font-size:14px}.ve{color:#b3261e;margin-top:2px}.vw{color:var(--mut);margin-top:2px}.vn{color:var(--mut);margin-top:2px;font-style:italic}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .ve{color:#ff8a80}}:root[data-theme="dark"] .ve{color:#ff8a80}
+.sg{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:20px;align-items:start}
+.pool{max-height:520px;overflow:auto;border:1px solid var(--line);border-radius:8px}.dc{display:flex;justify-content:space-between;gap:10px;align-items:center;padding:8px 10px;border-bottom:1px solid var(--line)}.dc.in{background:color-mix(in srgb,var(--acc) 8%,transparent)}.qty{display:flex;align-items:center;gap:6px}.qty span{min-width:18px;text-align:center;font-weight:700}
+.dl{font-size:14px;max-height:260px;overflow:auto}.row4{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:12px}
+.scroll{overflow-x:auto}table{border-collapse:collapse;width:100%;font-size:14px;margin-top:8px}th,td{padding:7px 10px;border-bottom:1px solid var(--line);text-align:right}th:first-child,td:first-child{text-align:left}
+.log{margin:12px 0 0;white-space:pre-wrap;font:13px/1.55 ui-monospace,Menlo,Consolas,monospace;max-height:420px;overflow:auto;background:var(--bg);border-radius:8px;padding:10px}
+@media (max-width:760px){.sg{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<h1>Editor de cartas</h1>
+<p class="sub">Monte as cartas do Super Onze TCG, valide as pastas e monte baralhos com as cartas válidas para simular partidas.</p>
+<nav class="tabs" aria-label="Seções"><button type="button" data-t="cards" class="on">Cartas</button><button type="button" data-t="sim">Baralhos e simulação</button></nav>
+<section id="tab_cards">
+<div class="grid">
+<div class="panel">
+<div class="row">
+<div class="f"><label for="f_kind">Tipo de carta</label><select id="f_kind"></select></div>
+<div class="f"><label for="f_name">Nome</label><input type="text" id="f_name" maxlength="40"></div>
+<div class="f"><label for="f_folder">Pasta (opcional)</label><input type="text" id="f_folder" maxlength="40" list="folderlist" placeholder="Escolha ou digite o nome de uma nova pasta"><datalist id="folderlist"></datalist></div>
+<div class="f"><label for="f_school">Colégio</label><input type="text" id="f_school" maxlength="24"></div>
+<div class="f"><label for="f_element">Elemento</label><select id="f_element"></select></div>
+<div class="f"><label for="f_cost">Custo (0 a 6)</label><input type="number" id="f_cost" min="0" max="6" step="1"></div>
+<div class="f"><label for="f_position">Texto da aba direita (posição ou tipo)</label><input type="text" id="f_position" list="poslist" maxlength="24"><datalist id="poslist"></datalist></div>
+<div class="f"><label for="f_tabLabel">Texto da aba esquerda</label><input type="text" id="f_tabLabel" maxlength="20"></div>
+<div class="f"><label for="f_power">Pontos de Batalha (100 a 1200)</label><input type="number" id="f_power" min="100" max="1200" step="100"></div>
+<div class="f"><label for="f_support">Pontos de Fôlego</label><input type="number" id="f_support" min="100" step="100"></div>
+</div>
+<div class="f"><label for="f_abilities">Habilidades</label><textarea id="f_abilities" placeholder="[Entrada] Compre 1 carta."></textarea><p class="hint" style="margin:4px 0 0">Formatação: *negrito* e /itálico/ (o símbolo precisa estar colado ao texto e separado das palavras vizinhas por espaço).</p></div>
+<div class="row">
+<div class="f"><label for="f_img">Imagem do jogador</label><div class="up"><input type="file" id="f_img" accept="image/*"><button class="sm" id="x_img" type="button">Remover</button></div></div>
+<div class="f"><label for="f_crest">Imagem do colégio</label><div class="up"><input type="file" id="f_crest" accept="image/*"><button class="sm" id="x_crest" type="button">Remover</button></div></div>
+<div class="f"><label for="f_icon">Ícone do elemento</label><div class="up"><input type="file" id="f_icon" accept="image/*"><button class="sm" id="x_icon" type="button">Remover</button></div></div>
+</div>
+<div class="f"><label>Ajustar imagem do jogador</label><p class="hint" style="margin:0 0 8px">Arraste a imagem na carta para mover e use a roda do mouse para o zoom.</p><div class="adj"><label for="f_imgZoom">Zoom</label><input type="range" id="f_imgZoom" min="0.5" max="4" step="0.05"><label for="f_imgX">Horizontal</label><input type="range" id="f_imgX" min="-100" max="100" step="1"><label for="f_imgY">Vertical</label><input type="range" id="f_imgY" min="-100" max="100" step="1"><label for="f_imgRot">Rotação</label><input type="range" id="f_imgRot" min="-180" max="180" step="1"><label for="f_imgFlip">Espelhar</label><input type="checkbox" id="f_imgFlip"></div><div class="bar"><button class="sm" id="x_adj" type="button">Redefinir ajustes</button></div></div>
+<div class="f"><label>Cores dos contornos</label><div class="cols" id="cols"></div><div class="bar"><button class="sm" id="x_cols" type="button">Restaurar cores padrão</button></div></div>
+<div class="f"><label for="fs_k">Fonte do texto</label><div class="up"><select id="fs_k" style="width:auto;min-width:150px"></select><input type="color" id="fs_c" aria-label="Cor da fonte" style="width:44px;height:32px;padding:0;border:1px solid var(--line);border-radius:4px;background:none;cursor:pointer"><label style="display:flex;gap:6px;align-items:center;margin:0;font-weight:600"><input type="checkbox" id="fs_b"> Negrito</label><label style="display:flex;gap:6px;align-items:center;margin:0;font-weight:600"><input type="checkbox" id="fs_i"> Itálico</label></div><div class="bar"><button class="sm" id="fs_r" type="button">Restaurar este texto</button><button class="sm" id="fs_ra" type="button">Restaurar todas as fontes</button></div></div>
+<div class="bar"><button class="pri" id="save" type="button">Salvar carta</button><button id="new" type="button">Nova carta</button><button id="dup" type="button" hidden>Copiar carta</button><button id="xone" type="button">Exportar carta</button><button id="del" type="button" hidden>Excluir carta</button></div>
+<div class="msg" id="msg" role="status"></div>
+</div>
+<div class="prev"><div id="prev"></div><div class="lp"><label class="tg"><input type="checkbox" id="laymode"> Editar layout da carta</label><div id="layui" hidden><p class="hint" id="laysel"></p><div class="lf"><label>X<input type="number" id="l_x" step="0.5"></label><label>Y<input type="number" id="l_y" step="0.5"></label><label>Largura<input type="number" id="l_w" step="0.5"></label><label>Altura<input type="number" id="l_h" step="0.5"></label><label>Fonte<input type="number" id="l_fs" step="0.1"></label></div><div class="bar"><button class="sm pri" id="l_save" type="button">Salvar layout deste tipo</button><button class="sm pri" id="l_card" type="button">Salvar layout só nesta carta</button><button class="sm" id="l_clear" type="button" hidden>Voltar ao layout do tipo</button><button class="sm" id="l_reset" type="button">Restaurar original</button></div></div></div>
+<p class="hint" id="dbnote"></p></div>
+</div>
+<h2>Cartas salvas</h2>
+<div class="fb" id="fbar"></div>
+<div class="fb" id="fm"><button type="button" class="sm pri" id="fval">Validar pasta</button><button type="button" class="sm" id="fnew">+ Nova pasta</button><button type="button" class="sm" id="fren" hidden>Renomear pasta</button><span id="fedit" hidden style="display:none;gap:6px;align-items:center"><input type="text" id="fname" maxlength="40" style="width:200px" placeholder="Nome da pasta"><button type="button" class="sm pri" id="fok">OK</button><button type="button" class="sm" id="fno">Cancelar</button></span><span class="hint" id="fmsg" style="margin:0"></span></div>
+<div class="fb" id="xbar"><button type="button" class="sm" id="xsel">Selecionar cartas</button><span id="xsbar" hidden style="display:none;gap:6px;flex-wrap:wrap;align-items:center"><button type="button" class="sm" id="xall">Selecionar todas desta pasta</button><button type="button" class="sm" id="xclr">Limpar seleção</button><button type="button" class="sm pri" id="xexp">Exportar selecionadas (0)</button></span><button type="button" class="sm" id="ximp">Importar JSON</button><button type="button" class="sm pri" id="xgame" title="Baixa as cartas da pasta aberta (ou todas) num JSON pronto para o jogo Super Onze TCG">⚽ Enviar ao jogo</button><button type="button" class="sm" id="xgcp" title="Copia o mesmo JSON para colar no jogo">Copiar para o jogo</button><input type="file" id="xfile" accept=".json,application/json" multiple hidden><span class="hint" id="xmsg" style="margin:0"></span></div>
+<div id="vrep"></div>
+<div id="list"></div>
+</section>
+<section id="tab_sim" hidden>
+<div class="sg">
+<div class="panel">
+<h2 style="margin-top:0">Baralhos</h2>
+<div class="up"><select id="d_sel" style="flex:1;min-width:180px"></select><button type="button" id="d_new">Novo baralho</button></div>
+<p class="hint" id="d_empty">Escolha um baralho salvo ou crie um novo. Só aparecem cartas validadas na aba Cartas.</p>
+<div id="d_edit" hidden>
+<div class="f" style="margin-top:12px"><label for="d_name">Nome do baralho</label><input type="text" id="d_name" maxlength="40"></div>
+<div class="row"><div class="f"><label for="d_fol">Pasta</label><select id="d_fol"></select></div><div class="f"><label for="d_kind">Tipo</label><select id="d_kind"><option value="*">Todos os tipos</option><option value="jogador">Jogador</option><option value="goleiro">Goleiro</option><option value="tecnica">Técnica</option><option value="tatica">Tática</option><option value="treinador">Treinador</option></select></div></div>
+<div id="d_pool" class="pool"></div>
+</div>
+</div>
+<div class="panel">
+<h2 style="margin-top:0">Conteúdo</h2>
+<p style="margin:0"><b style="font:700 28px/1 'Barlow Condensed',sans-serif" id="d_tot">0 / 41</b></p>
+<p class="hint" id="d_kinds" style="margin:4px 0 12px"></p>
+<div class="f"><label for="d_gk">Goleiro inicial</label><select id="d_gk"></select></div>
+<div id="d_prob" style="margin-bottom:12px"></div>
+<div class="dl" id="d_list"></div>
+<div class="bar"><button type="button" class="pri" id="d_save">Salvar baralho</button><button type="button" id="d_del" hidden>Excluir baralho</button></div>
+<div class="msg" id="d_msg" role="status"></div>
+<p class="hint">Regras checadas: 41 cartas contando todos os Goleiros, pelo menos 1 Goleiro, até 3 cópias de cada carta e até 3 cópias somando as cartas com o mesmo nome.</p>
+</div>
+</div>
+<h2>Simulação</h2>
+<div class="panel">
+<div class="row"><div class="f"><label for="s_a">Baralho A</label><select id="s_a"></select></div><div class="f"><label for="s_b">Baralho B</label><select id="s_b"></select></div></div>
+<div class="row4"><div class="f"><label for="s_n">Partidas</label><input type="number" id="s_n" min="10" max="3000" value="300"></div><div class="f"><label for="s_hand">Limite de mão</label><input type="number" id="s_hand" min="4" max="14" value="8"></div><div class="f"><label for="s_bench">Jogadores no banco (IA)</label><input type="number" id="s_bench" min="0" max="5" value="3"></div><div class="f"><label for="s_sp0">Espírito inicial</label><input type="number" id="s_sp0" min="0" max="8" value="1"></div><div class="f"><label for="s_res">Espírito guardado p/ táticas</label><input type="number" id="s_res" min="0" max="6" value="1"></div></div>
+<div class="bar"><button type="button" class="pri" id="s_run">Rodar simulação</button><button type="button" id="s_one">Ver uma partida</button></div>
+<p class="hint" id="s_st"></p>
+<div class="scroll" id="s_out"></div>
+<pre id="s_log" class="log">Nenhuma partida ainda.</pre>
+<p class="hint">A IA joga as duas equipes de forma simples, com as regras do Livro de Regras v0.5 e teto de 8 Espírito. Das habilidades, ela usa: bônus “+N PB” de Jogadores com &lt;Fase de Chute&gt; ou &lt;Fase de Ataque&gt; (sempre ativos ou pagos com descarte ou Espírito, como [Artilheiro: 200] e [Ativar: Nome]), o “+N PB” e as cores citadas no texto das Técnicas (as cores viram requisito), Táticas que compram cartas, recuperam PB ou somam PB ao ataque, e Treinadores que somam PB ou recuperam PB. O resto do texto é ignorado, e o relatório de validação diz o que cada carta faz na simulação.</p>
+</div>
+</section>
+</div>
+<script>
+const EL={"Vermelho":["#d64545","#6e1c1c"],"Azul":["#3b7dd8","#16407d"],"Verde":["#3fae5a","#17532a"],"Roxo":["#8a56c9","#3f1f6c"]};
+const OLD={"Força":"Vermelho","Fogo":"Vermelho","Velocidade":"Verde","Floresta":"Verde","Controle":"Azul","Vento":"Azul","União":"Roxo","Montanha":"Roxo"};
+const POS=["Atacante","Meio-campo","Defensor","Defensor/Meio","Meio/Atacante"];
+const KINDS={jogador:"Jogador",goleiro:"Goleiro",tecnica:"Técnica",tatica:"Tática",treinador:"Treinador"};
+const HID={jogador:[],goleiro:["gem"],tecnica:["sn","cr","pw","sp"],tatica:["sn","cr","pw","sp"],treinador:["pw","sp"]};
+const DEF={jogador:{tabLabel:"Jogador",position:"Atacante"},goleiro:{tabLabel:"Jogador",position:"Goleiro"},tecnica:{tabLabel:"Técnica",position:"Chute"},tatica:{tabLabel:"Tática",position:""},treinador:{tabLabel:"Treinador",position:"Banco"}};
+const POSBY={goleiro:["Goleiro"],tecnica:["Ataque","Bloqueio","Chute","Defesa","Combinação"],tatica:["Preparação","Reação"],treinador:["Banco","Treinador"]};
+const NEW=(k="jogador")=>({id:null,kind:k,folder:"",...DEF[k],name:"",element:"Vermelho",cost:k==="tecnica"?100:1,school:"Raimon",abilities:"",power:k==="goleiro"?500:300,support:100,img:"",crest:"",icon:"",imgZoom:1,imgX:0,imgY:0,imgRot:0,imgFlip:false,cl:{}});
+const $=i=>document.getElementById(i);
+const esc=s=>String(s==null?"":s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const NUM=["cost","power","support"];
+const DL={gem:{x:5,y:1.8,w:11.5,h:11.5,fs:8},nm:{x:20.5,y:1.8,w:56,h:11.5,fs:7.6},sn:{x:76.5,y:1.5,w:20,h:3.6,fs:3.2},cr:{x:82.5,y:5.4,w:8,h:8},art:{x:5,y:14.5,w:90,h:68},tj:{x:5,y:76.5,w:24,h:6,fs:3.5},tp:{x:71,y:76.5,w:24,h:6,fs:3.5},ab:{x:5,y:84,w:90,h:39,fs:3.8},pw:{x:5,y:123.7,w:26,h:12.5,fs:12.5},sp:{x:69,y:123.7,w:26,h:12.5,fs:12.5}};
+const LN={gem:"Custo e ícone",nm:"Nome",sn:"Nome do colégio",cr:"Imagem do colégio",art:"Imagem do jogador",tj:"Aba Jogador",tp:"Aba Posição",ab:"Habilidades",pw:"Pontos de Batalha",sp:"Pontos de Fôlego"};
+const clone=o=>JSON.parse(JSON.stringify(o));
+const S=(k,x="")=>{const o=L[k];return `data-k="${k}" style="left:${o.x}cqw;top:${o.y}cqw;width:${o.w}cqw;height:${o.h}cqw;${o.fs?`font-size:${o.fs}cqw;`:""}${x}"`};
+const C=k=>TH?"":(lay?" lay":"")+(lay&&sel===k?" sel":"");
+const H=k=>!TH&&lay&&sel===k?'<i class="rh"></i>':"";
+let cur=NEW(),cards=[],db=null,delArmed=false,mt,lay=false,sel=null,LS=Object.fromEntries(Object.keys(KINDS).map(k=>[k,clone(DL)])),L=LS.jogador,TH=false;
+
+const lyOf=c=>{const b=LS[c.kind||"jogador"]||LS.jogador,o=clone(b);if(c.lay)for(const k in c.lay)if(o[k])Object.assign(o[k],c.lay[k]);return o};
+const setL=()=>{L=lyOf(cur)};
+function cardHTML(c){
+  const [e,d]=EL[OLD[c.element]||c.element]||EL["Vermelho"];
+  const hid=HID[c.kind||"jogador"]||[],LL=c===cur?L:lyOf(c),S=(k,x="")=>{const o=LL[k];return `data-k="${k}" style="left:${o.x}cqw;top:${o.y}cqw;width:${o.w}cqw;height:${o.h}cqw;${o.fs?`font-size:${o.fs}cqw;`:""}${FS(c,k)}${x}"`};
+  const n=(c.name||"Nome da carta"), fs=LL.nm.fs*(n.length>20?.63:n.length>14?.82:1);
+  const ab=esc(c.abilities||"").replace(/(^|[\s(])\/([^\/\n]+?)\/(?=$|[\s.,;:!?)])/g,"$1<i>$2</i>").replace(/(^|[\s(])\*([^*\n]+?)\*(?=$|[\s.,;:!?)])/g,"$1<b>$2</b>").replace(/\[([^\]]+)\]/g,"<b>[$1]</b>").replace(/(^|[^\wÀ-ÿ#-])(vermelh[oa]s?|azul|azuis|verdes?|rox[oa]s?)(?![\wÀ-ÿ])/gi,(m,p,w)=>{const l=w.toLowerCase(),h=l.startsWith("verm")?"#D64545":l[0]==="a"?"#3B7DD8":l[0]==="v"?"#3FAE5A":"#8A56C9";return p+'<b style="color:'+h+'">'+w+"</b>"}).replace(/\n/g,"<br>");
+  return `<div class="cw"><div class="card" style="--e:${e};--d:${d};${CK.map(([k])=>`--o_${k}:${col(c,k)}`).join(";")};--o_ttj:${tc(col(c,"tabJ"))};--o_ttp:${tc(col(c,"tabP"))}">
+${hid.includes("gem")?"":`<div class="gem${C("gem")}" ${S("gem")}>${c.icon?`<i class="ic"><img alt="" src="${esc(c.icon)}"></i>`:""}<b>${esc(c.cost)}</b>${H("gem")}</div>`}
+<div class="nm${C("nm")}" ${S("nm",`font-size:${fs}cqw;`)}>${esc(n)}${H("nm")}</div>
+${hid.includes("sn")?"":`<div class="sn${C("sn")}" ${S("sn")}>${esc(c.school||"Colégio")}${H("sn")}</div>`}
+${hid.includes("cr")?"":`<div class="cr${C("cr")}" ${S("cr")}>${c.crest?`<img alt="" src="${esc(c.crest)}">`:""}${H("cr")}</div>`}
+<div class="art${c.img?" has":""}${C("art")}" ${S("art")}>${c.img?`<img alt="" style="transform:${tf(c)}" src="${esc(c.img)}">`:"Imagem"}${H("art")}</div>
+${c.tabLabel===""?"":`<div class="tb j${C("tj")}" ${S("tj")}>${esc(c.tabLabel==null?"Jogador":c.tabLabel)}${H("tj")}</div>`}${c.position===""?"":`<div class="tb${C("tp")}" ${S("tp")}>${esc(c.position)}${H("tp")}</div>`}
+<div class="ab${C("ab")}" ${S("ab")}>${ab}${H("ab")}</div>
+${hid.includes("pw")?"":`<div class="st p${C("pw")}" ${S("pw")}><b>${esc(c.power)}</b>${H("pw")}</div>`}
+${hid.includes("sp")?"":`<div class="st s${C("sp")}" ${S("sp")}><b>${esc(c.support)}</b>${H("sp")}</div>`}
+</div></div>`;
+}
+const tf=c=>`translate(${+c.imgX||0}%,${+c.imgY||0}%) rotate(${+c.imgRot||0}deg) scale(${(c.imgFlip?-1:1)*(+c.imgZoom||1)},${+c.imgZoom||1})`;
+function syncAdj(){$("f_imgZoom").value=cur.imgZoom;$("f_imgX").value=cur.imgX;$("f_imgY").value=cur.imgY;$("f_imgRot").value=cur.imgRot;$("f_imgFlip").checked=!!cur.imgFlip}
+function fitAb(root){root.querySelectorAll(".ab").forEach(el=>{let f=parseFloat(el.style.fontSize)||3.8;el.style.fontSize=f+"cqw";let n=0;while(el.scrollHeight>el.clientHeight+1&&f>1.2&&n++<80){f=Math.round((f-.1)*100)/100;el.style.fontSize=f+"cqw"}})}
+function drawPrev(){$("prev").innerHTML=cardHTML(cur);fitAb($("prev"))}
+const CK=[["card","Carta"],["name","Nome"],["school","Colégio"],["img","Imagem"],["tabJ","Quadrado Jogador"],["tabP","Quadrado posição"],["ab","Habilidades"],["cost","Custo"],["pow","Pontos de Batalha"],["sup","Pontos de Fôlego"]];
+const defCol=(k,el)=>({card:"#ffffff",img:"#ffffff",pow:"#000000",sup:"#000000",cost:"#000000"}[k]||(EL[OLD[el]||el]||EL["Vermelho"])[1]);
+const col=(c,k)=>(c.cl&&c.cl[k])||(k==="tabJ"||k==="tabP"?col(c,"img"):defCol(k,c.element));
+const tc=h=>{const n=parseInt(h.slice(1),16);return (0.299*(n>>16)+0.587*((n>>8)&255)+0.114*(n&255))>150?"#111111":"#ffffff"};
+const FK=[["nm","Nome"],["gem","Custo"],["sn","Nome do colégio"],["tj","Aba esquerda"],["tp","Aba direita"],["ab","Habilidades"],["pw","Pontos de Batalha"],["sp","Pontos de Fôlego"]];
+const DFC={gem:"#ffffff",nm:"#ffffff",sn:"#ffffff",ab:"#2a1d14",pw:"#ffffff",sp:"#ffffff"},DFB={gem:1,nm:1,sn:0,tj:1,tp:1,ab:0,pw:1,sp:1};
+const fcol=(c,k)=>(c.ft&&c.ft[k]&&c.ft[k].c)||(k==="tj"||k==="tp"?tc(col(c,k==="tj"?"tabJ":"tabP")):DFC[k]);
+const FS=(c,k)=>{const f=c.ft&&c.ft[k];return f?(f.c?`color:${f.c};`:"")+(f.b==null?"":`font-weight:${f.b?700:400};`)+(f.i?"font-style:italic;":""):""};
+function syncFont(){const k=$("fs_k").value;if(!k)return;const f=(cur.ft||{})[k]||{};$("fs_c").value=fcol(cur,k);$("fs_b").checked=f.b==null?!!DFB[k]:!!f.b;$("fs_i").checked=!!f.i}
+function setFont(p){const k=$("fs_k").value;cur.ft={...cur.ft,[k]:{...(cur.ft&&cur.ft[k]),...p}};drawPrev()}
+$("fs_k").addEventListener("change",syncFont);
+$("fs_c").addEventListener("input",e=>setFont({c:e.target.value}));$("fs_c").addEventListener("change",drawList);
+$("fs_b").addEventListener("change",e=>{setFont({b:e.target.checked});drawList()});$("fs_i").addEventListener("change",e=>{setFont({i:e.target.checked});drawList()});
+$("fs_r").onclick=()=>{const k=$("fs_k").value;if(cur.ft){const n={...cur.ft};delete n[k];cur.ft=n}syncFont();draw()};
+$("fs_ra").onclick=()=>{cur.ft={};syncFont();draw()};
+function syncCols(){for(const [k] of CK)$("c_"+k).value=col(cur,k)}
+$("cols").innerHTML=CK.map(([k,t])=>`<label><input type="color" id="c_${k}">${t}</label>`).join("");
+for(const [k] of CK){const el=$("c_"+k);el.addEventListener("input",e=>{cur.cl={...cur.cl,[k]:e.target.value};drawPrev()});el.addEventListener("change",drawList)}
+$("x_cols").onclick=()=>{cur.cl={};syncCols();draw()};
+function applyKind(){cur.kind=cur.kind||"jogador";const h=HID[cur.kind]||[],fw=i=>$(i).closest(".f");
+  {const sk=$("fs_k").value;$("fs_k").innerHTML=FK.filter(([k])=>!h.includes(k)).map(([k,t])=>`<option value="${k}">${t}</option>`).join("");if([...$("fs_k").options].some(o=>o.value===sk))$("fs_k").value=sk}
+  fw("f_school").hidden=h.includes("sn");fw("f_cost").hidden=h.includes("gem");fw("f_crest").hidden=h.includes("cr");fw("f_power").hidden=h.includes("pw");fw("f_support").hidden=h.includes("sp");
+  for(const [id,k] of [["c_school","sn"],["c_pow","pw"],["c_sup","sp"]])$(id).closest("label").hidden=h.includes(k);
+  $("poslist").innerHTML=(POSBY[cur.kind]||POS).map(k=>`<option value="${k}">`).join("");$("f_kind").value=cur.kind;setL();sel=null;const tk=cur.kind==="tecnica";$("f_cost").previousElementSibling.textContent=tk?"Custo em PF (em centenas)":"Custo de Espírito (0 a 6)";if(tk)$("f_cost").removeAttribute("max");else $("f_cost").max=6;$("f_cost").min=tk?100:0;$("f_cost").step=tk?100:1}
+function say(t){$("msg").textContent=t;clearTimeout(mt);mt=setTimeout(()=>$("msg").textContent="",4000)}
+function fill(){
+  cur.element=OLD[cur.element]||cur.element;
+  for(const k of ["name","folder","tabLabel","school","element","cost","position","power","support","abilities"])$("f_"+k).value=cur[k]||(NUM.includes(k)?cur[k]:"");
+  syncAdj();syncCols();applyKind();syncFont();$("del").hidden=!cur.id;$("dup").hidden=!cur.id;if($("l_clear"))$("l_clear").hidden=!cur.lay;delArmed=false;$("del").textContent="Excluir carta";
+}
+function draw(){drawPrev();drawList();$("f_element").style.borderLeft="8px solid "+(EL[OLD[cur.element]||cur.element]||EL["Vermelho"])[0]}
+let fsel="*",extra=[],fmode="";
+const folderNames=()=>[...new Set([...extra,...cards.map(c=>(c.folder||"").trim())].filter(Boolean))].sort((a,b)=>a.localeCompare(b,"pt"));
+function drawList(){drawList0();if(window.afterCards)afterCards()}
+function drawList0(){
+  const L=$("list"),F=c=>(c.folder||"").trim(),names=folderNames();
+  $("folderlist").innerHTML=names.map(n=>`<option value="${esc(n)}">`).join("");
+  if(fsel!=="*"&&fsel!==""&&!names.includes(fsel))fsel="*";
+  $("fren").hidden=!(fsel&&fsel!=="*");
+  const nSem=cards.filter(c=>!F(c)).length;
+  $("fbar").innerHTML=names.length?[["*","Todas",cards.length],["","Sem pasta",nSem],...names.map(n=>[n,n,cards.filter(c=>F(c)===n).length])].map(([k,t,n])=>`<button type="button" class="${k===fsel?"on":""}" data-f="${esc(k)}">${esc(t)} (${n})</button>`).join(""):"";
+  if(!cards.length){L.innerHTML='<p class="empty">Nenhuma carta salva ainda. Preencha os campos e use “Salvar carta”.</p>';return}
+  const th=c=>`<button type="button" class="th${c.id===cur.id?" on":""}" data-id="${esc(c.id)}">${cardHTML(c)}<span>${c.val?(c.val.ok?'<b class="vb ok">✓</b> ':'<b class="vb no">✗</b> '):""}${esc(c.name||"Sem nome")} · ${KINDS[c.kind||"jogador"]||"Jogador"}</span></button>`;
+  const grid=a=>`<div class="list">${a.map(th).join("")}</div>`;
+  TH=true;
+  if(fsel==="*"&&names.length){L.innerHTML=[...names.map(n=>[n,cards.filter(c=>F(c)===n)]),["Sem pasta",cards.filter(c=>!F(c))]].filter(g=>g[1].length).map(([n,a])=>`<div class="gh">${esc(n)} (${a.length})</div>${grid(a)}`).join("")}
+  else{const a=fsel==="*"?cards:cards.filter(c=>F(c)===fsel);L.innerHTML=a.length?grid(a):'<p class="empty">Esta pasta está vazia. Abra uma carta, escolha esta pasta no campo “Pasta” e salve.</p>'}
+  TH=false;fitAb(L);
+}
+const fsay=t=>{$("fmsg").textContent=t};
+const saveExtra=async()=>{if(db)try{await db.doc("meta/folders").set({names:extra,updatedAt:Date.now()})}catch(e){fsay("Não foi possível salvar a lista de pastas.")}};
+const fopen=m=>{fmode=m;fsay("");$("fedit").hidden=false;$("fedit").style.display="inline-flex";$("fname").value=m==="ren"?fsel:"";$("fname").focus()};
+const fclose=()=>{fmode="";$("fedit").hidden=true;$("fedit").style.display="none"};
+$("fnew").onclick=()=>fopen("new");
+$("fren").onclick=()=>fopen("ren");
+$("fno").onclick=()=>{fclose();fsay("")};
+$("fname").addEventListener("keydown",e=>{if(e.key==="Enter")$("fok").click();if(e.key==="Escape")$("fno").click()});
+$("fok").onclick=async()=>{
+  const n=$("fname").value.trim().replace(/\s+/g," ");if(!n){fsay("Digite um nome para a pasta.");return}
+  const names=folderNames();
+  if(fmode==="new"){
+    if(!names.some(x=>x.toLowerCase()===n.toLowerCase())){extra=[...extra,n];await saveExtra()}
+    fsel=names.find(x=>x.toLowerCase()===n.toLowerCase())||n;fclose();fsay("Pasta pronta. Escolha-a no campo “Pasta” de uma carta para guardar cartas nela.");drawList();return
+  }
+  const old=fsel;if(n===old){fclose();return}
+  if(names.some(x=>x.toLowerCase()===n.toLowerCase()&&x!==old)){fsay("Já existe uma pasta com esse nome.");return}
+  const mv=cards.filter(c=>(c.folder||"").trim()===old);
+  try{
+    if(db)await Promise.all(mv.map(c=>db.collection("cards").doc(c.id).set({...c,folder:n,updatedAt:Date.now()})));
+    else cards=cards.map(c=>(c.folder||"").trim()===old?{...c,folder:n}:c);
+    extra=[...new Set(extra.map(x=>x===old?n:x).concat(mv.length?[]:[n]))].filter(x=>x!==old);
+    await saveExtra();
+    if((cur.folder||"").trim()===old){cur.folder=n;$("f_folder").value=n}
+    fsel=n;fclose();fsay("Pasta renomeada.");
+    if(db)cards=cards.map(c=>(c.folder||"").trim()===old?{...c,folder:n}:c);
+    drawList();
+  }catch(e){fsay("Não foi possível renomear a pasta.")}
+};
+$("fbar").addEventListener("click",e=>{const b=e.target.closest("[data-f]");if(!b)return;fsel=b.dataset.f;drawList()});
+$("f_element").innerHTML=Object.keys(EL).map(k=>`<option>${k}</option>`).join("");
+$("poslist").innerHTML=POS.map(k=>`<option value="${k}">`).join("");
+$("f_kind").innerHTML=Object.entries(KINDS).map(([k,t])=>`<option value="${k}">${t}</option>`).join("");
+$("f_kind").addEventListener("change",e=>{cur.kind=e.target.value;delete cur.lay;Object.assign(cur,DEF[cur.kind]);if(cur.kind==="goleiro"&&cur.power<400)cur.power=500;if(cur.kind==="tecnica"&&cur.cost<100)cur.cost=100;if(cur.kind!=="tecnica"&&cur.cost>6)cur.cost=1;fill();draw()});
+for(const k of ["name","folder","tabLabel","school","element","cost","position","power","support","abilities"])
+  $("f_"+k).addEventListener("input",e=>{cur[k]=NUM.includes(k)?(+e.target.value||0):e.target.value;draw();if(k==="element")syncCols()});
+function toData(file,max,type){return new Promise(res=>{const r=new FileReader();r.onload=()=>{const im=new Image();im.onload=()=>{const s=Math.min(1,max/Math.max(im.width,im.height)),c=document.createElement("canvas");c.width=Math.round(im.width*s);c.height=Math.round(im.height*s);c.getContext("2d").drawImage(im,0,0,c.width,c.height);res(c.toDataURL(type,.82))};im.onerror=()=>res("");im.src=r.result};r.readAsDataURL(file)})}
+$("f_img").addEventListener("change",async e=>{const f=e.target.files[0];if(f){cur.img=await toData(f,640,"image/jpeg");Object.assign(cur,{imgZoom:1,imgX:0,imgY:0,imgRot:0,imgFlip:false});syncAdj();draw()}});
+$("f_crest").addEventListener("change",async e=>{const f=e.target.files[0];if(f){cur.crest=await toData(f,128,"image/png");draw()}});
+$("x_img").onclick=()=>{cur.img="";$("f_img").value="";draw()};
+$("x_crest").onclick=()=>{cur.crest="";$("f_crest").value="";draw()};
+$("f_icon").addEventListener("change",async e=>{const f=e.target.files[0];if(f){cur.icon=await toData(f,160,"image/png");draw()}});
+$("x_icon").onclick=()=>{cur.icon="";$("f_icon").value="";draw()};
+for(const k of ["imgZoom","imgX","imgY","imgRot"]){const el=$("f_"+k);el.addEventListener("input",e=>{cur[k]=+e.target.value;drawPrev()});el.addEventListener("change",drawList)}
+$("f_imgFlip").addEventListener("change",e=>{cur.imgFlip=e.target.checked;draw()});
+$("x_adj").onclick=()=>{Object.assign(cur,{imgZoom:1,imgX:0,imgY:0,imgRot:0,imgFlip:false});syncAdj();draw()};
+let drag=null;const pv=$("prev");
+const setTf=()=>{const im=pv.querySelector(".art img");if(im)im.style.transform=tf(cur);syncAdj()};
+pv.addEventListener("pointerdown",e=>{if(lay)return;const a=e.target.closest(".art.has");if(!a)return;drag={x:e.clientX,y:e.clientY,w:a.getBoundingClientRect(),ix:+cur.imgX||0,iy:+cur.imgY||0};a.setPointerCapture(e.pointerId);e.preventDefault()});
+pv.addEventListener("pointermove",e=>{if(!drag)return;cur.imgX=Math.max(-100,Math.min(100,drag.ix+(e.clientX-drag.x)/drag.w.width*100));cur.imgY=Math.max(-100,Math.min(100,drag.iy+(e.clientY-drag.y)/drag.w.height*100));setTf()});
+const endDrag=()=>{if(drag){drag=null;drawList()}};pv.addEventListener("pointerup",endDrag);pv.addEventListener("pointercancel",endDrag);
+pv.addEventListener("wheel",e=>{if(!e.target.closest(".art.has"))return;e.preventDefault();cur.imgZoom=Math.max(.5,Math.min(4,(+cur.imgZoom||1)*(e.deltaY<0?1.06:1/1.06)));setTf()},{passive:false});
+$("dup").onclick=()=>{const c=clone(cur);delete c.id;delete c.updatedAt;delete c.val;c.name=(c.name||"Carta")+" (cópia)";cur={...NEW(),...c};fill();draw();window.scrollTo({top:0,behavior:"smooth"});say("Cópia criada. Altere o nome e use “Salvar carta”.")};
+$("new").onclick=()=>{const fd=cur.folder||"";cur=NEW(cur.kind);cur.folder=fd;fill();draw()};
+$("list").addEventListener("click",e=>{const b=e.target.closest("[data-id]");if(!b)return;const c=cards.find(x=>x.id===b.dataset.id);if(c){cur={...NEW(),...c};fill();draw();window.scrollTo({top:0,behavior:"smooth"})}});
+$("save").onclick=async()=>{
+  if(!cur.name.trim()){say("Dê um nome ao jogador antes de salvar.");return}
+  cur.cost=cur.kind==="tecnica"?Math.max(100,Math.round(cur.cost/100)*100):Math.min(6,Math.max(0,Math.round(cur.cost)));
+  const id=cur.id||("c"+Date.now().toString(36)+Math.random().toString(36).slice(2,5));
+  const data={...cur,id,updatedAt:Date.now()};delete data.val;
+  try{
+    if(db)await db.collection("cards").doc(id).set(data);
+    else{cards=[data,...cards.filter(x=>x.id!==id)]}
+    cur=data;fill();draw();say(db?"Carta salva no projeto.":"Carta salva só nesta sessão.");
+  }catch(err){say("Não foi possível salvar: "+(err&&err.message?err.message:"tente de novo."))}
+};
+$("del").onclick=async()=>{
+  if(!delArmed){delArmed=true;$("del").textContent="Confirmar exclusão";return}
+  try{
+    if(db)await db.collection("cards").doc(cur.id).delete();else cards=cards.filter(x=>x.id!==cur.id);
+    cur=NEW(cur.kind);fill();draw();say("Carta excluída.");
+  }catch(err){say("Não foi possível excluir a carta.")}
+};
+const lay$=k=>{$("laysel").textContent=k?"Selecionado: "+LN[k]:"Clique em um elemento da carta para selecioná-lo. Arraste para mover e use o ponto azul para redimensionar.";const o=k&&L[k];for(const f of["x","y","w","h","fs"]){const el=$("l_"+f);el.value=o&&o[f]!=null?o[f]:"";el.disabled=!o||(f==="fs"&&o.fs==null)}};
+function pick(k){sel=k;pv.querySelectorAll(".sel").forEach(x=>{x.classList.remove("sel");const r=x.querySelector(":scope>.rh");if(r)r.remove()});if(k){const el=pv.querySelector(`[data-k="${k}"]`);if(el){el.classList.add("sel");el.insertAdjacentHTML("beforeend",'<i class="rh"></i>')}}lay$(k)}
+$("laymode").onchange=e=>{lay=e.target.checked;$("layui").hidden=!lay;sel=null;lay$(null);drawPrev()};
+for(const f of["x","y","w","h","fs"]){const el=$("l_"+f);el.addEventListener("input",e=>{if(!sel)return;L[sel][f]=+e.target.value||0;drawPrev()});el.addEventListener("change",drawList)}
+let ld=null;
+pv.addEventListener("pointerdown",e=>{if(!lay)return;const t=e.target.closest("[data-k]");if(!t)return;const k=t.dataset.k;if(sel!==k)pick(k);const el=pv.querySelector(`[data-k="${k}"]`),u=pv.querySelector(".cw").getBoundingClientRect().width/100;ld={k,x:e.clientX,y:e.clientY,u,rs:e.target.classList.contains("rh"),o:{...L[k]}};el.setPointerCapture(e.pointerId);e.preventDefault()});
+pv.addEventListener("pointermove",e=>{if(!ld)return;const o=L[ld.k],dx=(e.clientX-ld.x)/ld.u,dy=(e.clientY-ld.y)/ld.u,r=v=>Math.round(v*2)/2;if(ld.rs){o.w=Math.max(2,r(ld.o.w+dx));o.h=Math.max(2,r(ld.o.h+dy))}else{o.x=r(ld.o.x+dx);o.y=r(ld.o.y+dy)}const el=pv.querySelector(`[data-k="${ld.k}"]`);el.style.left=o.x+"cqw";el.style.top=o.y+"cqw";el.style.width=o.w+"cqw";el.style.height=o.h+"cqw";lay$(ld.k)});
+const endLd=()=>{if(ld){ld=null;drawList()}};pv.addEventListener("pointerup",endLd);pv.addEventListener("pointercancel",endLd);
+$("l_save").onclick=async()=>{try{if(db)await db.doc("templates/"+(cur.kind==="jogador"?"padrao":cur.kind)).set({layout:L,updatedAt:Date.now()});else LS[cur.kind]=clone(L);if(cur.lay){delete cur.lay;layBtns()}say(db?"Layout de "+KINDS[cur.kind]+" salvo no projeto. Salve a carta para remover o layout próprio dela.":"Layout aplicado só nesta sessão.")}catch(err){say("Não foi possível salvar o layout.")}};
+$("l_reset").onclick=()=>{LS[cur.kind]=clone(DL);delete cur.lay;setL();layBtns();sel=null;lay$(null);draw();say("Layout original restaurado. Salve para torná-lo o padrão.")};
+const layBtns=()=>{$("l_clear").hidden=!cur.lay};
+$("l_card").onclick=()=>{const b=LS[cur.kind]||LS.jogador,d={};for(const k in L)for(const f of["x","y","w","h","fs"])if(L[k][f]!==b[k][f]){(d[k]=d[k]||{})[f]=L[k][f]}
+  if(Object.keys(d).length)cur.lay=d;else delete cur.lay;layBtns();$("save").click()};
+$("l_clear").onclick=()=>{delete cur.lay;setL();sel=null;lay$(null);layBtns();draw();if(cur.id)$("save").click();else say("Layout do tipo restaurado nesta carta.")};
+lay$(null);
+fill();draw();
+(async()=>{
+  try{db=window.claude?await window.claude.use("db"):null}catch(e){db=null}
+  if(!db){$("dbnote").textContent="O armazenamento do projeto não está disponível aqui. As cartas ficam só nesta sessão.";return}
+  $("dbnote").textContent="Conectando ao armazenamento do projeto…";
+  const t=setTimeout(()=>{$("dbnote").textContent="Não foi possível alcançar o armazenamento ainda. As cartas exibidas podem estar desatualizadas."},10000);
+  db.collection("cards").orderBy("updatedAt","desc").onSnapshot(s=>{
+    if(!s.fromCache)clearTimeout(t);
+    cards=s.docs.map(d=>({...d.data(),id:d.id}));
+    $("dbnote").textContent="As cartas salvas ficam guardadas no projeto.";drawList();
+  },err=>{clearTimeout(t);$("dbnote").textContent="Não foi possível ler as cartas salvas."});
+  db.doc("meta/folders").onSnapshot(s=>{extra=s.exists?((s.data()||{}).names||[]):[];drawList()},()=>{});
+  let baseL={},own={};
+  const relay=()=>{for(const k in KINDS){const src=own[k]||baseL;LS[k]={};for(const f in DL)LS[k][f]={...DL[f],...(src[f]||{})}}setL();if(!ld)draw()};
+  db.doc("templates/padrao").onSnapshot(s=>{baseL=s.exists?((s.data()||{}).layout||{}):{};relay()},()=>{});
+  for(const k in KINDS)if(k!=="jogador")db.doc("templates/"+k).onSnapshot(s=>{own[k]=s.exists?((s.data()||{}).layout||null):null;relay()},()=>{});
+})();
+
+</script>
+<script>
+/* ===== Validação, baralhos e simulação ===== */
+const ELS=["Vermelho","Azul","Verde","Roxo"];
+const BAND={1:[200,200],2:[200,400],3:[400,600],4:[600,800],5:[800,1000],6:[1000,1200]};
+const TECTY=["Ataque","Bloqueio","Chute","Defesa","Combinação"];
+const TATTY=["Preparação","Reação"];
+const norm=s=>String(s||"").normalize("NFD").replace(/[̀-ͯ]/g,"").toLowerCase().trim();
+const elOf=c=>OLD[c.element]||c.element;
+const MAXN=3;
+const nameTot=(d,nm)=>{const k=norm(nm);let t=0;for(const id in d.cards){const c=byId(id);if(c&&d.cards[id]>0&&norm(c.name)===k)t+=d.cards[id]}return t};
+const m100=v=>Number.isInteger(+v)&&+v%100===0;
+function posFlags(p){const s=norm(p);const A=/atac/.test(s),M=/meio/.test(s),D=/defens/.test(s);return{ok:A||M||D,atk:A||M,blk:D||M}}
+function colorsIn(t){const s=norm(t),o=[];if(/vermelh/.test(s))o.push("Vermelho");if(/\bazu(l|is)\b/.test(s))o.push("Azul");if(/\bverdes?\b/.test(s))o.push("Verde");if(/\brox[oa]s?\b/.test(s))o.push("Roxo");return o}
+const pbBonus=t=>{const m=String(t).match(/\+\s*(\d+)\s*PB/i);return m?+m[1]:0};
+function abBlocks(text){
+  const t=String(text||"").replace(/\*/g,""),re=/\[([^\]]+)\]/g,out=[];let m,idx=[];
+  while((m=re.exec(t)))idx.push([m.index,m[1],re.lastIndex]);
+  idx.forEach(([i,name,e],k)=>{const body=t.slice(e,k+1<idx.length?idx[k+1][0]:t.length);out.push({name:name.trim(),body})});
+  if(!idx.length&&t.trim())out.push({name:"",body:t});
+  return out}
+function parsePlayer(c){
+  const ab={shotP:0,atkP:0,acts:[]},notes=[],ign=[];
+  for(const b of abBlocks(c.abilities)){
+    const kw=b.name.split(":")[0].trim(),kv=b.name.includes(":")?+b.name.split(":")[1].replace(/[^\d]/g,"")||0:0;
+    const ph=(b.body.match(/<([^>]+)>/)||[])[1]||"",body=b.body.replace(/<[^>]+>/g,"").trim();
+    const p=/chute/i.test(ph)?"chute":/ataque/i.test(ph)?"ataque":"";
+    const bonus=pbBonus(body)||kv;
+    const ci=body.indexOf(":"),pre=ci>=0?body.slice(0,ci):"";
+    const disc=+((pre.match(/descarte\s+(\d+)/i)||[])[1]||0),sp=+((pre.match(/pague\s+(\d+)\s+esp/i)||[])[1]||0);
+    const label=b.name?"["+b.name+"]":"texto sem gatilho";
+    if(!p||!bonus){ign.push(label);continue}
+    if(disc||sp||/^ativar$/i.test(kw)){ab.acts.push({ph:p,b:bonus,disc,sp,once:/uma vez por turno/i.test(body),name:b.name.replace(/^ativar:\s*/i,"")});notes.push(label+": +"+bonus+" PB na Fase de "+(p==="chute"?"Chute":"Ataque")+(disc?", custo descartar "+disc:"")+(sp?", custo "+sp+" Espírito":""))}
+    else{if(p==="chute")ab.shotP+=bonus;else ab.atkP+=bonus;notes.push(label+": +"+bonus+" PB sempre na Fase de "+(p==="chute"?"Chute":"Ataque"))}
+  }
+  return{ab,notes,ign}}
+function validate(c){
+  const E=[],W=[],N=[],k=c.kind||"jogador",nm=String(c.name||"").trim();
+  if(!nm)E.push("Falta o nome.");
+  if(!KINDS[k])E.push("Tipo de carta desconhecido.");
+  if(k!=="tecnica"&&k!=="tatica"&&!ELS.includes(elOf(c)))E.push("Elemento inválido.");
+  const pb=+c.power,pf=+c.support,cost=+c.cost;
+  if(k==="jogador"){
+    if(!Number.isInteger(cost)||cost<1||cost>6)E.push("Custo deve ser de 1 a 6 Espírito.");
+    if(!m100(pb)||pb<100||pb>1200)E.push("PB deve ser em centenas, de 100 a 1200.");
+    else if(BAND[cost]&&(pb<BAND[cost][0]||pb>BAND[cost][1]))W.push("PB "+pb+" fora da média estimada para o custo "+cost+" ("+BAND[cost][0]+(BAND[cost][1]!==BAND[cost][0]?" a "+BAND[cost][1]:"")+"). Confira o balanceamento.");
+    if(!m100(pf)||pf<100)E.push("PF deve ser em centenas, a partir de 100.");
+    if(!posFlags(c.position).ok)E.push("Posição não reconhecida: use Atacante, Meio-campo ou Defensor.");
+    if(!String(c.school||"").trim())W.push("Sem colégio.");
+    const r=parsePlayer(c);r.notes.forEach(x=>N.push(x));r.ign.forEach(x=>W.push(x+" não é usada na simulação."));
+  }else if(k==="goleiro"){
+    if(!m100(pb)||pb<100||pb>1200)E.push("PB deve ser em centenas, de 100 a 1200.");
+    if(!m100(pf)||pf<100)E.push("PF (desgaste por defesa) deve ser em centenas, a partir de 100.");
+    if(String(c.abilities||"").trim())W.push("Habilidades de Goleiro não são usadas na simulação.");
+  }else if(k==="tecnica"){
+    if(!m100(cost)||cost<100)E.push("Custo em PF deve ser em centenas, a partir de 100.");
+    const ty=TECTY.find(t=>norm(t)===norm(c.position));if(!ty)E.push("Tipo de Técnica inválido: use Ataque, Bloqueio, Chute, Defesa ou Combinação.");
+    const b=pbBonus(c.abilities);if(!b)W.push("Sem bônus “+N PB” no texto: a simulação não usa esta Técnica.");else N.push("Soma +"+b+" PB");
+    const rc=colorsIn(c.abilities);if(rc.length)N.push("Exige jogador deitado: "+rc.join(", "));
+  }else if(k==="tatica"){
+    if(!Number.isInteger(cost)||cost<0||cost>8)E.push("Custo deve ser de 0 a 8 Espírito.");
+    if(!TATTY.find(t=>norm(t)===norm(c.position)))W.push("Momento da Tática não reconhecido (Preparação ou Reação).");
+    const t=String(c.abilities||"");if(/compre\s+\d+/i.test(t))N.push("Compra cartas");else if(/recupera\S*\s+\d+\s*PB/i.test(t))N.push("Recupera PB");else if(pbBonus(t))N.push("+"+pbBonus(t)+" PB ao ataque");else W.push("Efeito não usado na simulação.");
+  }else if(k==="treinador"){
+    const t=String(c.abilities||"");if(/recupera\S*\s+\d+\s*PB/i.test(t))N.push("Recupera PB 1 vez por tempo");else if(pbBonus(t))N.push("+"+pbBonus(t)+" PB por participante");else W.push("Efeito não usado na simulação.");
+  }
+  if((String(c.abilities||"").match(/\[/g)||[]).length!==(String(c.abilities||"").match(/\]/g)||[]).length)E.push("Colchetes [ ] desbalanceados nas habilidades.");
+  if((String(c.abilities||"").match(/</g)||[]).length!==(String(c.abilities||"").match(/>/g)||[]).length)E.push("Sinais < > desbalanceados nas habilidades.");
+  return{ok:!E.length,errs:E,warns:W,notes:N,at:Date.now()}}
+
+/* validar pasta */
+function folderCards(){const F=c=>(c.folder||"").trim();return fsel==="*"?cards:cards.filter(c=>F(c)===fsel)}
+function syncValBtn(){const b=$("fval");if(b)b.textContent=fsel==="*"?"Validar todas as cartas":fsel===""?"Validar cartas sem pasta":"Validar pasta “"+fsel+"”"}
+function showRep(list){
+  if(!list.length){$("vrep").innerHTML="";return}
+  const ok=list.filter(x=>x.v.ok).length;
+  $("vrep").innerHTML=`<div class="panel vr"><p style="margin:0 0 8px"><b>${ok} de ${list.length} válidas.</b> ${ok<list.length?"As inválidas não aparecem no montador de baralhos até serem corrigidas e validadas de novo.":"Todas podem ir para os baralhos."}</p>`+list.map(({c,v})=>`<div class="vi"><b class="vb ${v.ok?"ok":"no"}">${v.ok?"✓":"✗"}</b> <b>${esc(c.name||"Sem nome")}</b> <span class="hint" style="margin:0">${esc(KINDS[c.kind||"jogador"]||"")}</span>${v.errs.map(e=>`<div class="ve">${esc(e)}</div>`).join("")}${v.warns.map(e=>`<div class="vw">${esc(e)}</div>`).join("")}${v.notes.length?`<div class="vn">Na simulação: ${esc(v.notes.join("; "))}</div>`:""}</div>`).join("")+`<div class="bar"><button class="sm" type="button" id="vclose">Fechar relatório</button></div></div>`;
+  $("vclose").onclick=()=>{$("vrep").innerHTML=""}}
+async function validateFolder(){
+  const list=folderCards().map(c=>({c,v:validate(c)}));
+  if(!list.length){say("Não há cartas nesta pasta.");return}
+  try{
+    if(db)for(const {c,v} of list)await db.collection("cards").doc(c.id).update({val:v});
+    else list.forEach(({c,v})=>{c.val=v});
+  }catch(e){say("Não foi possível salvar a validação.");return}
+  if(cur.id){const x=list.find(y=>y.c.id===cur.id);if(x)cur.val=x.v}
+  showRep(list);drawList();say("Validação concluída.")}
+
+/* abas */
+function tab(t){$("tab_cards").hidden=t!=="cards";$("tab_sim").hidden=t!=="sim";document.querySelectorAll(".tabs button").forEach(b=>b.classList.toggle("on",b.dataset.t===t));if(t==="sim")renderBuilder();try{localStorage.setItem("so_tab",t)}catch(e){}}
+
+/* baralhos */
+let decks=[],dk=null,dfil={f:"*",k:"*"};
+const blankDeck=()=>({id:null,name:"Novo baralho",cards:{},gk:""});
+const validCards=()=>cards.filter(c=>c.val&&c.val.ok);
+const byId=id=>cards.find(c=>c.id===id);
+function deckIssues(d){
+  const P=[],ids=Object.keys(d.cards).filter(id=>d.cards[id]>0);let tot=0,gks=[];const names={};
+  for(const id of ids){const c=byId(id),n=d.cards[id];tot+=n;
+    if(!c){P.push("Uma carta do baralho foi excluída do banco.");continue}
+    if(!(c.val&&c.val.ok))P.push(`“${c.name}” não está validada (foi editada ou tem erros).`);
+    const k=c.kind||"jogador",lim=3;if(n>lim)P.push(`“${c.name}”: no máximo ${lim} cópia${lim>1?"s":""}.`);
+    if(k==="goleiro")gks.push(c);
+    const key=norm(c.name);(names[key]=names[key]||{name:c.name,n:0}).n+=n}
+  for(const k in names)if(names[k].n>MAXN)P.push(`“${names[k].name}”: no máximo ${MAXN} cópias somando as cartas com esse nome (tem ${names[k].n}).`);
+  if(tot!==41)P.push(`O baralho tem ${tot} cartas; precisa de 41.`);
+  if(!gks.length)P.push("Falta pelo menos 1 Goleiro.");
+  else if(!gks.some(c=>c.id===d.gk))P.push("Escolha o Goleiro inicial.");
+  return{P,tot,gks}}
+function renderDeckSel(){
+  const opt=(sel)=>decks.map(d=>`<option value="${esc(d.id)}"${sel===d.id?" selected":""}>${esc(d.name)}${deckIssues(d).P.length?" (incompleto)":""}</option>`).join("");
+  $("d_sel").innerHTML=`<option value="">— escolha um baralho —</option>`+opt(dk&&dk.id);
+  for(const s of["s_a","s_b"]){const v=$(s).value;$(s).innerHTML=`<option value="">— escolha —</option>`+decks.map(d=>`<option value="${esc(d.id)}"${deckIssues(d).P.length?" disabled":""}>${esc(d.name)}${deckIssues(d).P.length?" (incompleto)":""}</option>`).join("");if(decks.some(d=>d.id===v))$(s).value=v}}
+function renderBuilder(){
+  if($("tab_sim").hidden)return;
+  renderDeckSel();
+  const vc=validCards(),fol=[...new Set(vc.map(c=>(c.folder||"").trim()).filter(Boolean))].sort((a,b)=>a.localeCompare(b,"pt"));
+  $("d_fol").innerHTML=`<option value="*">Todas as pastas</option>`+fol.map(f=>`<option value="${esc(f)}"${dfil.f===f?" selected":""}>${esc(f)}</option>`).join("");
+  if(dfil.f!=="*"&&!fol.includes(dfil.f))dfil.f="*";$("d_fol").value=dfil.f;$("d_kind").value=dfil.k;
+  $("d_edit").hidden=!dk;$("d_empty").hidden=!!dk;
+  if(!dk)return;
+  if(document.activeElement!==$("d_name"))$("d_name").value=dk.name;
+  const show=vc.filter(c=>(dfil.f==="*"||(c.folder||"").trim()===dfil.f)&&(dfil.k==="*"||(c.kind||"jogador")===dfil.k)).sort((a,b)=>(a.kind||"").localeCompare(b.kind||"")||a.name.localeCompare(b.name,"pt"));
+  const info=c=>{const k=c.kind||"jogador";return k==="jogador"?`${esc(elOf(c))} · custo ${c.cost} · PB ${c.power} · PF ${c.support}`:k==="goleiro"?`PB ${c.power} · PF ${c.support}`:k==="tecnica"?`${esc(c.position)} · ${c.cost} PF`:k==="tatica"?`custo ${c.cost}`:""};
+  $("d_pool").innerHTML=show.length?show.map(c=>{const n=dk.cards[c.id]||0;return`<div class="dc${n?" in":""}"><div><b>${esc(c.name)}</b><div class="hint" style="margin:0">${esc(KINDS[c.kind||"jogador"])} · ${info(c)}</div></div><div class="qty"><button class="sm" type="button" data-m="${esc(c.id)}" aria-label="Tirar uma cópia">−</button><span>${n}</span><button class="sm" type="button" data-p="${esc(c.id)}" aria-label="Pôr uma cópia"${n>=3||nameTot(dk,c.name)>=MAXN?" disabled":""}>+</button></div></div>`}).join(""):'<p class="empty">Nenhuma carta validada com esse filtro. Valide as pastas na aba Cartas.</p>';
+  const {P,tot,gks}=deckIssues(dk),cnt={};
+  for(const id in dk.cards){const c=byId(id);if(c&&dk.cards[id]>0)cnt[c.kind||"jogador"]=(cnt[c.kind||"jogador"]||0)+dk.cards[id]}
+  $("d_tot").textContent=tot+" / 41";
+  $("d_kinds").textContent=Object.keys(KINDS).map(k=>KINDS[k]+": "+(cnt[k]||0)).join(" · ");
+  $("d_gk").innerHTML=`<option value="">— escolha —</option>`+gks.map(c=>`<option value="${esc(c.id)}"${dk.gk===c.id?" selected":""}>${esc(c.name)} (PB ${c.power}, PF ${c.support})</option>`).join("");
+  $("d_prob").innerHTML=P.length?P.map(p=>`<div class="ve">${esc(p)}</div>`).join(""):'<div class="vb ok" style="display:inline-block">✓ Baralho pronto para simular</div>';
+  $("d_list").innerHTML=Object.keys(dk.cards).filter(id=>dk.cards[id]>0).map(id=>{const c=byId(id);return`<div>${dk.cards[id]}× ${esc(c?c.name:"(carta excluída)")}</div>`}).join("")||'<p class="empty" style="margin:0">Use + para pôr cartas.</p>';
+  $("d_del").hidden=!dk.id}
+function dmsg(t){$("d_msg").textContent=t}
+function loadDecks(){
+  if(!db){renderBuilder();return}
+  db.collection("decks").orderBy("updatedAt","desc").onSnapshot(s=>{decks=s.docs.map(d=>({...d.data(),id:d.id}));if(dk&&dk.id){const f=decks.find(d=>d.id===dk.id);if(f&&!dk.dirty)dk=clone(f)}renderBuilder()},()=>dmsg("Não foi possível ler os baralhos."))}
+function initBuilder(){
+  $("d_sel").onchange=e=>{const d=decks.find(x=>x.id===e.target.value);dk=d?clone(d):null;dmsg("");renderBuilder()};
+  $("d_new").onclick=()=>{dk=blankDeck();dmsg("");renderBuilder();$("d_name").focus()};
+  $("d_name").oninput=e=>{if(dk){dk.name=e.target.value;dk.dirty=1}};
+  $("d_fol").onchange=e=>{dfil.f=e.target.value;renderBuilder()};
+  $("d_kind").onchange=e=>{dfil.k=e.target.value;renderBuilder()};
+  $("d_gk").onchange=e=>{if(dk){dk.gk=e.target.value;dk.dirty=1;renderBuilder()}};
+  $("d_pool").addEventListener("click",e=>{const p=e.target.closest("[data-p]"),m=e.target.closest("[data-m]");if(!dk||(!p&&!m))return;const id=(p||m).dataset[p?"p":"m"];const n=(dk.cards[id]||0)+(p?1:-1);if(p){const c0=byId(id);if(n>3||(c0&&nameTot(dk,c0.name)>=MAXN))return}if(n<=0)delete dk.cards[id];else dk.cards[id]=n;const c=byId(id);if(c&&c.kind==="goleiro"&&!dk.gk&&n>0)dk.gk=id;if(dk.gk===id&&n<=0)dk.gk="";dk.dirty=1;renderBuilder()});
+  $("d_save").onclick=async()=>{if(!dk)return;const name=String(dk.name||"").trim()||"Baralho";const id=dk.id||("d"+Date.now().toString(36)+Math.random().toString(36).slice(2,5));const data={name,cards:dk.cards,gk:dk.gk||"",updatedAt:Date.now()};
+    try{if(db)await db.collection("decks").doc(id).set(data);else decks=[{...data,id},...decks.filter(d=>d.id!==id)];dk={...data,id};dmsg(db?"Baralho salvo no projeto.":"Baralho salvo só nesta sessão.");renderBuilder()}catch(e){dmsg("Não foi possível salvar o baralho.")}};
+  let arm=false;$("d_del").onclick=async()=>{if(!dk||!dk.id)return;if(!arm){arm=true;$("d_del").textContent="Confirmar exclusão";setTimeout(()=>{arm=false;$("d_del").textContent="Excluir baralho"},4000);return}
+    arm=false;$("d_del").textContent="Excluir baralho";try{if(db)await db.collection("decks").doc(dk.id).delete();else decks=decks.filter(d=>d.id!==dk.id);dk=null;dmsg("Baralho excluído.");renderBuilder()}catch(e){dmsg("Não foi possível excluir.")}};
+  $("s_run").onclick=simRun;$("s_one").onclick=simOne}
+
+/* conversão das cartas para o motor */
+function toEngine(c){
+  const k=c.kind||"jogador";
+  if(k==="jogador"){const f=posFlags(c.position),pa=parsePlayer(c);return{k:"j",name:c.name,atk:f.atk,blk:f.blk,col:elOf(c),cost:+c.cost,pb:+c.power,max:+c.power,pf:+c.support,ab:pa.ab,t:false}}
+  if(k==="goleiro")return{k:"g",name:c.name,pb:+c.power,pf:+c.support};
+  if(k==="tecnica"){const ty=TECTY.find(t=>norm(t)===norm(c.position))||"Ataque";return{k:"tec",name:c.name,ty,cost:+c.cost,b:pbBonus(c.abilities),rc:colorsIn(c.abilities)}}
+  if(k==="tatica"){const t=String(c.abilities||"");let f=null,v=0;if(/compre\s+(\d+)/i.test(t)){f="draw";v=+t.match(/compre\s+(\d+)/i)[1]}else if(/recupera\S*\s+(\d+)\s*PB/i.test(t)){f="heal";v=+t.match(/recupera\S*\s+(\d+)\s*PB/i)[1]}else if(pbBonus(t)){f="flat";v=pbBonus(t)}return{k:"tat",name:c.name,cost:+c.cost||0,f,v}}
+  const t=String(c.abilities||"");let f=null,v=0;if(/recupera\S*\s+(\d+)\s*PB/i.test(t)){f="cura";v=+t.match(/recupera\S*\s+(\d+)\s*PB/i)[1]}else if(pbBonus(t)){f="mot";v=pbBonus(t)}return{k:"tr",name:c.name,f,v}}
+function deckTemplate(d){const list=[];let gk=null;for(const id in d.cards){const c=byId(id);if(!c)continue;for(let i=0;i<d.cards[id];i++){if(c.kind==="goleiro"&&id===d.gk&&!gk){gk=toEngine(c);continue}list.push(toEngine(c))}}return{list,gk,name:d.name}}
+
+/* motor */
+function playDecks(o,seed,TA,TB){
+  let a0=seed>>>0;const R=()=>{a0=a0+0x6D2B79F5|0;let t=Math.imul(a0^a0>>>15,1|a0);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296};
+  const L=[],St={ext:0,att:0,lost:0,ref:0,blk:0,cw:0,shots:0,goals:0,tec:0,act:0,ko:0,gkl:0};
+  const lg=s=>{if(o.log)L.push(s)};
+  const sh=a=>{for(let i=a.length-1;i>0;i--){const j=Math.floor(R()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+  const mk=(n,T)=>({n,deck:sh(clone(T.list)),hand:[],line:[null,null,null,null,null],bench:[],disc:[],sp:o.sp0,g:0,cura:0,gk:{name:T.gk.name,pb:T.gk.pb,max:T.gk.pb,pf:T.gk.pf,pay:0}});
+  const P=[mk(TA.name,TA),mk(TB.name,TB)];
+  const dr=(p,n=1)=>{for(;n>0&&p.deck.length;n--)p.hand.push(p.deck.pop())};
+  P.forEach(p=>dr(p,5));
+  const mot=p=>p.bench.filter(c=>c.k==="tr"&&c.f==="mot").reduce((s,c)=>s+c.v,0);
+  const tot=(ps,p)=>ps.reduce((s,c)=>s+c.pb+(c.ab?c.ab.atkP:0)+mot(p),0);
+  const val=c=>c.k==="j"?c.pb:c.k==="tec"?c.b:c.k==="tat"?150:c.k==="tr"?50:0;
+  const heal=(p,v)=>{const t=p.line.filter(c=>c&&c.pb<c.max).sort((x,y)=>x.pb/x.max-y.pb/y.max)[0];if(t){t.pb=Math.min(t.max,t.pb+v);return t}};
+  const cOk=(parts,rc)=>rc.every(col=>parts.some(x=>x.col===col));
+  const discard=(p,n)=>{for(;n>0&&p.hand.length;n--){const w=p.hand.slice().sort((x,y)=>val(x)-val(y))[0];p.hand.splice(p.hand.indexOf(w),1);p.disc.push(w)}};
+  function prep(a){
+    const nj=()=>a.bench.filter(c=>c.k==="j").length;
+    a.sp=Math.min(o.cap,a.sp+nj());
+    for(const c of a.hand.filter(x=>x.k==="tr"))if(a.bench.length<5){a.hand.splice(a.hand.indexOf(c),1);a.bench.push(c)}
+    for(const c of a.hand.filter(x=>x.k==="j"&&x.cost<=2).sort((x,y)=>x.cost-y.cost))if(a.bench.length<5&&nj()<o.bench){a.hand.splice(a.hand.indexOf(c),1);a.bench.push(c)}
+    const ln=()=>a.line.filter(Boolean).length,put=[];
+    for(;;){
+      const free=a.line.indexOf(null);if(free<0)break;
+      const res=a.hand.some(x=>x.k==="tat")&&ln()>=2?o.res:0;
+      const ok=[...a.bench.filter(c=>c.k==="j"),...a.hand.filter(c=>c.k==="j")].filter(c=>c.cost<=a.sp-res&&!a.line.some(x=>x&&norm(x.name)===norm(c.name))).sort((x,y)=>y.pb-x.pb);
+      if(!ok.length)break;
+      const needA=!a.line.some(c=>c&&c.atk),needD=!a.line.some(c=>c&&c.blk);
+      const c=(needA&&ok.find(x=>x.atk))||(needD&&ok.find(x=>x.blk))||ok[0];
+      const i=a.bench.indexOf(c);if(i>=0)a.bench.splice(i,1);else a.hand.splice(a.hand.indexOf(c),1);
+      a.sp-=c.cost;a.line[free]=c;c.t=false;put.push(c.name)}
+    const dw=a.hand.find(c=>c.k==="tat"&&c.f==="draw");if(dw&&a.sp>=dw.cost&&a.hand.length<=6){a.sp-=dw.cost;a.hand.splice(a.hand.indexOf(dw),1);a.disc.push(dw);dr(a,dw.v);lg("  Tática: "+dw.name+" (compra "+dw.v+")")}
+    const hl=a.hand.find(c=>c.k==="tat"&&c.f==="heal");if(hl&&a.sp>=hl.cost&&a.line.some(c=>c&&c.pb<=c.max-hl.v)){const t=heal(a,hl.v);a.sp-=hl.cost;a.hand.splice(a.hand.indexOf(hl),1);a.disc.push(hl);lg("  Tática: "+hl.name+" em "+t.name)}
+    const cu=a.bench.find(c=>c.k==="tr"&&c.f==="cura");if(cu&&!a.cura){const t=heal(a,cu.v);if(t){a.cura=1;lg("  "+cu.name+": "+t.name+" recupera "+cu.v+" PB")}}
+    lg("  Preparação: banco "+nj()+", Espírito "+a.sp+"/"+o.cap+(put.length?", escalou "+put.join(", "):", ninguém escalado")+".")}
+  function stack(kind,A,Dd,pa,pd,t,shooter){
+    let pass=0,i=0;
+    while(pass<2&&i<16){
+      const att=i%2===0,p=att?A:Dd,parts=att?pa:pd,my=t[att?0:1],op=t[att?1:0],win=b=>att?my+b>op:my+b>=op;
+      const tys=kind==="c"?(att?["Ataque","Combinação"]:["Bloqueio","Combinação"]):(att?["Chute"]:["Defesa"]);
+      let done=false;
+      if(!win(0)){
+        const ok=p.hand.filter(c=>c.k==="tec"&&c.b>0&&tys.includes(c.ty)&&(c.ty!=="Combinação"||parts.length>=2)&&cOk(parts,c.rc)&&win(c.b)).sort((x,y)=>x.cost-y.cost);
+        for(const c of ok){const a2=c.ty==="Defesa"?p.gk:parts.filter(x=>x.pb-(x.pay||0)-x.pf-c.cost>0).sort((x,y)=>(y.pb-(y.pay||0))-(x.pb-(x.pay||0)))[0];
+          if(a2){p.hand.splice(p.hand.indexOf(c),1);p.disc.push(c);a2.pay=(a2.pay||0)+c.cost;St.tec++;t[att?0:1]+=c.b;lg("    "+p.n+" joga "+c.name+" (+"+c.b+" PB, "+a2.name+" paga "+c.cost+" PF) → "+t[0]+" x "+t[1]);done=true;break}}
+        if(!done){const who=kind==="s"?(att?[shooter]:[]):parts,ph=kind==="s"?"chute":"ataque";
+          for(const pl of who){for(const ac of pl.ab?pl.ab.acts:[]){
+            if(ac.ph!==ph||(ac.once&&pl.used&&pl.used[ac.name])||p.hand.length<ac.disc||p.sp<ac.sp||!win(ac.b))continue;
+            discard(p,ac.disc);p.sp-=ac.sp;pl.used=pl.used||{};pl.used[ac.name]=1;St.act++;t[att?0:1]+=ac.b;lg("    "+pl.name+" usa ["+ac.name+"] (+"+ac.b+" PB"+(ac.disc?", descarta "+ac.disc:"")+") → "+t[0]+" x "+t[1]);done=true;break}
+            if(done)break}}}
+      if(done)pass=0;else pass++;i++}}
+  const lim=a=>{if(a.hand.length>o.hand)discard(a,a.hand.length-o.hand)};
+  function wear(p,list){for(const c of list){if(!c.t)continue;const tp=c.pf+(c.pay||0);c.pb-=tp;c.pay=0;if(c.pb<=0){const i=p.line.indexOf(c);if(i>=0)p.line[i]=null;p.disc.push(c);St.ko++;lg("  Desgaste: "+c.name+" ("+p.n+") esgotou e saiu do jogo")}else lg("  Desgaste: "+c.name+" ("+p.n+") perde "+tp+" PB (fica com "+c.pb+")")}}
+  function turn(ai,tag,pac){
+    const a=P[ai],d=P[1-ai];dr(a);dr(d);a.line.forEach(c=>{if(c){c.t=false;c.used={}}});
+    lg(tag+" · "+a.n+" ataca (placar "+P[0].g+" x "+P[1].g+")");
+    prep(a);if(pac){lg("  Turno pacífico.");lim(a);return}St.att++;
+    const cand=a.line.map((c,i)=>c&&!c.t&&c.atk?i:-1).filter(i=>i>=0);
+    if(!cand.length){St.lost++;lg("  Sem Atacante ou Meio-campo em pé: ataque perdido.");lim(a);return}
+    const pi=cand.sort((x,y)=>a.line[y].pb-a.line[x].pb)[0],gi=[pi];
+    for(const j of[pi-1,pi+1]){const c=a.line[j];if(c&&!c.t&&c.atk&&c.pb>=300)gi.push(j)}
+    const pa=gi.map(i=>a.line[i]);pa.forEach(c=>c.t=true);
+    let aT=tot(pa,a);
+    const fl=a.hand.find(c=>c.k==="tat"&&c.f==="flat");if(fl&&a.sp>=fl.cost){a.sp-=fl.cost;a.hand.splice(a.hand.indexOf(fl),1);a.disc.push(fl);aT+=fl.v;lg("  Tática: "+fl.name+" (+"+fl.v+" PB)")}
+    lg("  Ataque: "+pa.map(c=>c.name+" ("+c.pb+")").join(" + ")+" = "+aT+" PB.");
+    const bc=d.line.map((c,i)=>c&&!c.t&&c.blk?i:-1).filter(i=>i>=0);let pd=[],won=true;
+    if(bc.length){const bi=bc.sort((x,y)=>d.line[y].pb-d.line[x].pb)[0],bg=[bi];for(const j of[bi-1,bi+1]){const c=d.line[j];if(c&&!c.t&&c.blk&&c.pb>=300)bg.push(j)}const bp=bg.map(i=>d.line[i]);if(tot(bp,d)>=aT*0.6){pd=bp;pd.forEach(c=>c.t=true)}}
+    if(pd.length){St.blk++;const t=[aT,tot(pd,d)];lg("  Bloqueio: "+pd.map(c=>c.name+" ("+c.pb+")").join(" + ")+" = "+t[1]+" PB.");stack("c",a,d,pa,pd,t);won=t[0]>t[1];if(won)St.cw++;lg("  Combate: "+(won?"o ataque vence":"o bloqueio vence")+" ("+t[0]+" x "+t[1]+").")}
+    else{St.ref++;lg("  "+d.n+(bc.length?" recusa o bloqueio.":" não tem bloqueador em pé."))}
+    let gd=false,gl=false;
+    if(won){gd=true;St.shots++;const s1=pa.slice().sort((x,y)=>(y.pb+y.ab.shotP)-(x.pb+x.ab.shotP))[0],t=[s1.pb+s1.ab.shotP+mot(a),d.gk.pb];
+      lg("  Chute: "+s1.name+" ("+t[0]+(s1.ab.shotP?", com +"+s1.ab.shotP+" de habilidade":"")+") contra "+d.gk.name+" ("+d.gk.pb+").");
+      stack("s",a,d,pa,pd,t,s1);
+      if(t[0]>t[1]){a.g++;St.goals++;gl=true;lg("  GOL de "+a.n+"! ("+t[0]+" x "+t[1]+")")}else lg("  "+d.gk.name+" defende ("+t[0]+" x "+t[1]+").")}
+    wear(a,pa);wear(d,pd);
+    if(gd){const dp=d.gk.pf+d.gk.pay;d.gk.pb=Math.max(0,d.gk.pb-dp);St.gkl+=dp;lg("  Desgaste de "+d.gk.name+": perde "+dp+" PB (fica com "+d.gk.pb+")")}
+    d.gk.pay=0;if(gl){d.gk.pb=d.gk.max;lg("  Reset: "+d.gk.name+" volta a "+d.gk.max+" PB após o gol.")}
+    lim(a)}
+  const f=R()<.5?0:1;lg("Sorteio: "+P[f].n+" ataca primeiro.");
+  for(let h=0;h<2;h++){for(let t=0;t<7;t++){const ai=(t%2===0)===(h===0)?f:1-f;turn(ai,(h+1)+"º tempo · turno "+(t+1),t===0)}
+    if(h===0){P.forEach(p=>{p.sp=0;p.cura=0;p.line.forEach(c=>c&&(c.t=false))});lg("— Intervalo: placar "+P[0].g+" x "+P[1].g+" —")}}
+  let rounds=0;
+  while(P[0].g===P[1].g&&rounds<30){rounds++;St.ext=1;lg("— Prorrogação, rodada "+rounds+" —");const g0=[P[0].g,P[1].g],ff=R()<.5?0:1;turn(ff,"Prorrogação");turn(1-ff,"Prorrogação");if((P[0].g-g0[0])!==(P[1].g-g0[1]))break;P[0].g=g0[0];P[1].g=g0[1]}
+  lg("FIM: "+P[0].n+" "+P[0].g+" x "+P[1].g+" "+P[1].n);
+  return{St,L,g:[P[0].g,P[1].g]}}
+function simOpts(){return{hand:+$("s_hand").value||8,bench:+$("s_bench").value,res:+$("s_res").value,sp0:+$("s_sp0").value,cap:8,log:false}}
+function simDecks(){const A=decks.find(d=>d.id===$("s_a").value),B=decks.find(d=>d.id===$("s_b").value);
+  if(!A||!B){$("s_st").textContent="Escolha dois baralhos completos.";return null}
+  for(const d of[A,B]){const p=deckIssues(d).P;if(p.length){$("s_st").textContent="“"+d.name+"” não está pronto: "+p[0];return null}}
+  const TA=deckTemplate(A),TB=deckTemplate(B);if(A.id===B.id)TB.name=TB.name+" (2)";return[TA,TB]}
+function simRun(){const ds=simDecks();if(!ds)return;const n=Math.max(10,Math.min(3000,+$("s_n").value||300));$("s_st").textContent="Simulando…";
+  setTimeout(()=>{const T={};let w=[0,0,0],g=[0,0];
+    for(let s=1;s<=n;s++){const r=playDecks(simOpts(),s*7919,ds[0],ds[1]);g[0]+=r.g[0];g[1]+=r.g[1];w[r.g[0]>r.g[1]?0:r.g[1]>r.g[0]?1:2]++;for(const k in r.St)T[k]=(T[k]||0)+r.St[k]}
+    const pc=(a,b)=>b?(100*a/b).toFixed(1)+"%":"—",av=x=>(x/n).toFixed(2);
+    const rows=[["Vitórias de "+ds[0].name,pc(w[0],n)],["Vitórias de "+ds[1].name,pc(w[1],n)],["Empates após 30 rodadas de prorrogação",pc(w[2],n)],["Gols por partida de "+ds[0].name,av(g[0])],["Gols por partida de "+ds[1].name,av(g[1])],["Partidas com prorrogação",pc(T.ext,n)],["Ataques perdidos (sem Atacante ou Meio em pé)",pc(T.lost,T.att)],["Combates vencidos pelo ataque",pc(T.cw,T.blk)],["Chutes por partida",av(T.shots)],["Chutes que viram gol",pc(T.goals,T.shots)],["Técnicas jogadas por partida",av(T.tec)],["Habilidades ativadas por partida",av(T.act)],["Jogadores esgotados por partida",av(T.ko)],["PB perdido pelos Goleiros por partida",av(T.gkl)]];
+    $("s_out").innerHTML="<table><thead><tr><th>Média de "+n+" partidas</th><th>Valor</th></tr></thead><tbody>"+rows.map(([t,v])=>"<tr><td>"+esc(t)+"</td><td>"+v+"</td></tr>").join("")+"</tbody></table>";
+    $("s_st").textContent="Pronto."},30)}
+function simOne(){const ds=simDecks();if(!ds)return;const o=simOpts();o.log=true;const r=playDecks(o,Math.floor(Math.random()*1e6),ds[0],ds[1]);$("s_log").textContent=r.L.join("\n");$("s_st").textContent="Partida simulada.";$("s_log").scrollIntoView({behavior:"smooth"})}
+
+/* ligação com o resto da página */
+document.querySelectorAll(".tabs button").forEach(b=>b.onclick=()=>tab(b.dataset.t));
+$("fval").onclick=validateFolder;
+initBuilder();
+window.afterCards=()=>{syncValBtn();renderBuilder()};
+syncValBtn();
+(function waitDb(n){if(db){loadDecks();return}if(n>40){renderBuilder();return}setTimeout(()=>waitDb(n+1),250)})(0);
+try{if(localStorage.getItem("so_tab")==="sim")tab("sim")}catch(e){}
+
+
+/* exportar e importar JSON */
+let selMode=false;const selSet=new Set();let dls=null;
+(async()=>{try{dls=window.claude?await window.claude.use("downloads"):null}catch(e){dls=null}})();
+const xsay=t=>{$("xmsg").textContent=t};
+const fname=s=>String(s||"cartas").normalize("NFC").replace(/[^\p{L}\p{N} ._-]+/gu,"").replace(/\s+/g," ").trim().slice(0,60)||"cartas";
+const packCard=c=>{const o=clone(c);delete o.val;return o};
+async function saveJson(name,obj){
+  const data=JSON.stringify(obj,null,2);
+  if(dls){try{await dls.save({filename:name,data});return true}catch(e){if(e&&e.code==="declined")return false;if(e&&e.code==="host_unavailable"){xsay("Este aplicativo não salva arquivos. Abra o editor num navegador ou computador.");return false}}}
+  const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([data],{type:"application/json"}));a.download=name;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},1000);return true}
+const wrap=list=>({formato:"super-onze-tcg/cartas",versao:1,exportadoEm:new Date().toISOString(),cartas:list.map(packCard)});
+function markSel(){document.querySelectorAll("#list [data-id]").forEach(b=>b.classList.toggle("pk",selMode&&selSet.has(b.dataset.id)));$("xexp").textContent="Exportar selecionadas ("+selSet.size+")";$("xexp").disabled=!selSet.size}
+function setSelMode(on){selMode=on;$("xsel").textContent=on?"Sair da seleção":"Selecionar cartas";$("xsbar").hidden=!on;$("xsbar").style.display=on?"inline-flex":"none";if(!on)selSet.clear();xsay(on?"Clique nas cartas para marcar ou desmarcar.":"");markSel()}
+$("xsel").onclick=()=>setSelMode(!selMode);
+$("xall").onclick=()=>{folderCards().forEach(c=>selSet.add(c.id));markSel()};
+$("xclr").onclick=()=>{selSet.clear();markSel()};
+$("tab_cards").addEventListener("click",e=>{if(!selMode)return;const b=e.target.closest("#list [data-id]");if(!b)return;e.stopPropagation();e.preventDefault();const id=b.dataset.id;if(selSet.has(id))selSet.delete(id);else selSet.add(id);markSel()},true);
+$("xexp").onclick=async()=>{const list=cards.filter(c=>selSet.has(c.id));if(!list.length)return;const ok=await saveJson(list.length===1?fname(list[0].name)+".json":"cartas "+list.length+".json",wrap(list));xsay(ok?list.length+" carta"+(list.length>1?"s exportadas":" exportada")+".":"Exportação cancelada.")};
+$("xone").onclick=async()=>{if(!String(cur.name||"").trim()){say("Dê um nome à carta antes de exportar.");return}const ok=await saveJson(fname(cur.name)+".json",wrap([cur]));say(ok?"Carta exportada.":"Exportação cancelada.")};
+$("ximp").onclick=()=>$("xfile").click();
+/* Integração com o jogo Super Onze TCG: exporta no formato que o jogo importa (Decks > Importar cartas do Editor). */
+const gameList=()=>fsel==="*"?cards:cards.filter(c=>(c.folder||"").trim()===fsel);
+const gameHow=" No jogo: Decks > Importar cartas do Editor. Cartas com o mesmo id são atualizadas.";
+$("xgame").onclick=async()=>{const list=gameList();if(!list.length){xsay("Nenhuma carta nesta pasta.");return}
+  const ok=await saveJson("super-onze-jogo"+(fsel!=="*"?" - "+fname(fsel||"sem pasta"):"")+".json",wrap(list));
+  xsay(ok?list.length+" carta"+(list.length>1?"s":"")+" prontas para o jogo."+gameHow:"Exportação cancelada.")};
+$("xgcp").onclick=async()=>{const list=gameList();if(!list.length){xsay("Nenhuma carta nesta pasta.");return}
+  try{await navigator.clipboard.writeText(JSON.stringify(wrap(list)));xsay(list.length+" carta"+(list.length>1?"s copiadas":" copiada")+". Cole no campo de texto do jogo."+gameHow)}
+  catch(e){xsay("O navegador bloqueou a cópia aqui. Use “Enviar ao jogo”.")}};
+
+$("xfile").onchange=async e=>{
+  const files=[...e.target.files];e.target.value="";if(!files.length)return;
+  let items=[],bad=0;
+  for(const f of files){try{const j=JSON.parse(await f.text());const arr=Array.isArray(j)?j:Array.isArray(j.cartas)?j.cartas:Array.isArray(j.cards)?j.cards:[j];items.push(...arr)}catch(err){bad++}}
+  let n=0,skip=0,renamed=0;
+  for(const raw of items){
+    if(!raw||typeof raw!=="object"||!KINDS[raw.kind]||!String(raw.name||"").trim()){skip++;continue}
+    const c={...NEW(raw.kind),...raw};delete c.val;
+    if(!c.id||cards.some(x=>x.id===c.id)){if(c.id)renamed++;c.id="c"+Date.now().toString(36)+Math.random().toString(36).slice(2,7)}
+    c.updatedAt=Date.now();
+    try{if(db)await db.collection("cards").doc(c.id).set(c);else cards=[c,...cards];n++}catch(err){skip++}}
+  if(!db)drawList();
+  xsay(n+" carta"+(n===1?" importada":"s importadas")+(renamed?", "+renamed+" como cópia (já existiam no banco)":"")+(skip?", "+skip+" ignorada"+(skip>1?"s":"")+" (formato inválido)":"")+(bad?", "+bad+" arquivo"+(bad>1?"s":"")+" ilegível":"")+". Valide a pasta antes de usar nos baralhos.")};
+const _ac=window.afterCards;window.afterCards=()=>{_ac();for(const id of[...selSet])if(!cards.some(c=>c.id===id))selSet.delete(id);markSel()};
+markSel();
+</script>
+</body>
+</html>

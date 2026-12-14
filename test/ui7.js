@@ -1,0 +1,23 @@
+const root = require('child_process').execSync('npm root -g').toString().trim();
+const { chromium } = require(root + '/playwright');
+(async () => {
+  const b = await chromium.launch({ executablePath: '/usr/bin/google-chrome' });
+  const pg = await b.newPage({ viewport: { width: 1440, height: 860 } });
+  const errs = []; pg.on('pageerror', e => errs.push('PAGEERR ' + e.message));
+  await pg.goto('file:///home/user/so/dist/super-onze-tcg.html'); await pg.waitForTimeout(900);
+  await pg.click('[data-nav=ai]'); await pg.waitForTimeout(300);
+  await pg.selectOption('#dk0', { label: 'Otaku + Sobrenatural (exemplo)' }); await pg.waitForTimeout(200);
+  await pg.click('[data-start]'); await pg.waitForTimeout(1000);
+  const bu = await pg.evaluate(() => { const st = __so11.st, S = st.S, P = S.players[0], db = S.db;
+    const take = n => { for (const z of [P.deck, P.hand]) { const i = z.findIndex(x => db[x.id].name === n); if (i >= 0) return z.splice(i, 1)[0]; } };
+    const k = take('Konomu Geimu'), a = take('Moe Manga'), c = take('Tatsuhito Akeido'), bq = take('Baque Ultrassônico');
+    P.line = [a, k, c, null, null]; P.hand.push(bq); P.bench = [null, null, null, null, null];
+    S.active = 0; S.phase = 'shot'; S.cb = { stage: 'shot', att: [k.uid], main: k.uid, kicker: k.uid, def: [], dmain: null, notes: [], prio: 0, passes: 0 };
+    __so11.renderGame(); return bq.uid; });
+  await pg.waitForTimeout(400);
+  await pg.click(`[data-tech="${bu}"]`); await pg.waitForTimeout(400);
+  await pg.screenshot({ path: '/home/user/so/test/shots/target.png' });
+  await pg.click('#modal [data-pk] >> nth=1'); await pg.click('#pkOk'); await pg.waitForTimeout(400);
+  console.log(await pg.evaluate(() => __so11.st.S.log.slice(-3).map(l => l.msg)));
+  console.log(errs); await b.close();
+})();

@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Super Onze TCG · Livro de Regras</title>
+<meta name="claude:search" content="Livro de Regras v0.6 do Super Onze TCG, um jogo de cartas de futebol para dois jogadores. A pessoa navega pelas seções por um índice lateral e busca qualquer termo nas regras. Visual de estádio à noite, com gramado iluminado e diagrama do campo de jogo. Manual, regulamento, rulebook de card game.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Saira+Condensed:ital,wght@0,600;0,700;0,800;1,800&family=Saira:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: manual oficial de campeonato, claro e confiável, com a energia de transmissão noturna do jogo
+   IDEA: o livro de regras como o programa oficial da partida, entregue no estádio sob os refletores
+   PICTURE: o campo visto de cima, com a linha de 5 lugares, a Zona do Goleiro e o banco de cada lado
+   COLOUR and TYPE: noite grafite, grama profunda, branco quente e ciano frio, igual ao jogo; Saira Condensed nos títulos, Saira no texto
+   LAYOUT: capa com o diagrama do campo, depois índice fixo à esquerda com busca e o texto das regras à direita */
+:root{color-scheme:dark;--bg:#06090e;--bg2:#0b1119;--panel:#0f161f;--panel2:#151e2a;--line:rgba(255,255,255,.09);--line2:rgba(255,255,255,.16);
+--ink:#e9eef5;--mut:#93a0b2;--acc:#43c6ff;--warm:#f2c14e;--red:#e5484d;--grass:#14512a;--h:"Saira Condensed","Arial Narrow",sans-serif}
+:root[data-theme=light],:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.6 "Saira",system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+html{scroll-padding-top:84px;scroll-behavior:smooth}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.beam{animation:none!important}}
+a{color:var(--acc)}
+code{font:600 .88em ui-monospace,monospace;background:var(--panel2);padding:1px 5px;border-radius:4px;overflow-wrap:anywhere}
+.scroll{overflow-x:auto}
+
+/* capa */
+.hero{position:relative;overflow:hidden;padding:clamp(28px,5vw,64px) max(5vw,16px) clamp(24px,4vw,48px);display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(20px,4vw,56px);align-items:center;
+background:radial-gradient(ellipse 55% 50% at 12% -10%,rgba(190,225,255,.22),transparent 70%),radial-gradient(ellipse 55% 50% at 88% -10%,rgba(190,225,255,.18),transparent 70%),linear-gradient(180deg,#05080d 0%,#0a1420 60%,#0b2415 100%)}
+.beam{position:absolute;top:-40%;width:28%;height:150%;background:linear-gradient(180deg,rgba(200,235,255,.12),transparent 70%);transform:rotate(18deg);pointer-events:none;animation:sway 9s ease-in-out infinite alternate}
+.beam.b2{right:4%;transform:rotate(-18deg);animation-delay:-4s}
+@keyframes sway{to{opacity:.45}}
+.hero h1{margin:0;font:italic 800 clamp(48px,7.5vw,96px)/.9 var(--h);letter-spacing:-.01em}
+.hero h1 span{display:block;color:transparent;-webkit-text-stroke:1.5px rgba(255,255,255,.85)}
+.kick{color:var(--acc);font:700 17px var(--h);margin:0 0 8px}
+.hero p.lead{color:var(--mut);font-size:17px;max-width:46ch;margin:14px 0 0}
+.facts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin-top:24px;border-top:1px solid var(--line2)}
+.facts div{padding:12px 10px 0 0}
+.facts b{display:block;font:700 clamp(26px,3vw,34px)/1 var(--h);color:#fff}
+.facts span{font-size:13px;color:var(--mut)}
+.pitch{position:relative;z-index:1}
+.pitch svg{width:100%;height:auto;display:block;filter:drop-shadow(0 20px 40px rgba(0,0,0,.5))}
+.pitch svg text{font:600 15px "Saira",sans-serif;fill:#fff}
+.pitch svg .lb{font:700 17px "Saira Condensed",sans-serif;letter-spacing:.02em}
+.legend{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:13px;color:var(--mut);margin-top:10px}
+.legend i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:6px;vertical-align:-1px}
+
+/* corpo */
+.wrap{display:grid;grid-template-columns:290px minmax(0,1fr);max-width:1240px;margin:0 auto;gap:clamp(24px,4vw,56px);padding:0 max(4vw,16px) 80px}
+.side{position:sticky;top:0;align-self:start;max-height:100vh;overflow:auto;padding:24px 4px 24px 0}
+.search{position:relative}
+.search input{width:100%;font:16px "Saira",sans-serif;color:var(--ink);background:var(--bg2);border:1px solid var(--line2);border-radius:8px;padding:11px 36px 11px 38px;min-height:46px}
+.search input:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.search svg{position:absolute;left:12px;top:14px;width:18px;height:18px;stroke:var(--mut)}
+.search button{position:absolute;right:4px;top:4px;width:38px;height:38px;border:0;background:none;color:var(--mut);font-size:20px;cursor:pointer;border-radius:6px}
+.search button:focus-visible{outline:2px solid var(--acc)}
+.count{font-size:13px;color:var(--mut);min-height:20px;margin:8px 2px 4px}
+.toc,.toc ul{list-style:none;margin:0;padding:0}
+.toc a{display:flex;gap:10px;align-items:baseline;padding:7px 10px;border-radius:6px;color:var(--ink);text-decoration:none;font-weight:500;border-left:2px solid transparent}
+.toc a b{font:700 15px var(--h);color:var(--mut);width:18px;flex:none}
+.toc ul a{padding:4px 10px 4px 38px;font-size:14px;color:var(--mut)}
+.toc a:hover{background:var(--panel)}
+.toc a.on{background:linear-gradient(90deg,rgba(67,198,255,.14),transparent);border-left-color:var(--acc)}
+.toc a.on b{color:var(--acc)}
+.toc a.dim{opacity:.32}
+.chips{display:none}
+main{padding-top:20px;max-width:760px}
+.sec{padding:28px 0 12px;border-bottom:1px solid var(--line)}
+.sec.hide,.hide{display:none}
+h2{font:700 clamp(30px,3.6vw,40px)/1.05 var(--h);margin:0 0 14px;display:flex;gap:14px;align-items:baseline;text-wrap:balance}
+h2 b{font-weight:800;font-style:italic;color:var(--acc);font-size:.8em;flex:none;min-width:1.4em}
+h3{font:700 23px/1.15 var(--h);margin:26px 0 8px;color:#fff}
+p,li{max-width:70ch}
+ul,ol{padding-left:22px;margin:10px 0}
+li{margin:6px 0}
+li::marker{color:var(--acc)}
+ol>li::marker{font-weight:700}
+strong{color:#fff;font-weight:600}
+mark{background:var(--warm);color:#111;border-radius:3px;padding:0 1px}
+.note{margin:14px 0;padding:12px 16px;border:1px solid var(--line2);border-radius:8px;background:var(--panel);color:var(--mut);font-size:15px}
+table{border-collapse:collapse;margin:14px 0;font-size:15px;min-width:420px}
+th{font:700 15px var(--h);text-align:left;color:var(--mut);padding:8px 16px 8px 0;border-bottom:1px solid var(--line2)}
+td{padding:9px 16px 9px 0;border-bottom:1px solid var(--line);white-space:nowrap}
+.sw{display:inline-block;width:14px;height:14px;border-radius:50%;background:var(--c);margin-right:10px;vertical-align:-2px;box-shadow:0 0 0 2px rgba(255,255,255,.15)}
+.chip{display:inline-block;width:22px;height:12px;border-radius:3px;background:var(--c);margin-right:8px;vertical-align:-1px}
+.empty{padding:40px 0;color:var(--mut);font-size:17px}
+.top{position:fixed;right:18px;bottom:18px;width:48px;height:48px;border-radius:50%;border:1px solid var(--line2);background:var(--panel2);color:var(--ink);font-size:20px;cursor:pointer;opacity:0;pointer-events:none;transition:opacity .2s}
+.top.show{opacity:1;pointer-events:auto}
+.top:focus-visible{outline:2px solid var(--acc)}
+footer{text-align:center;color:var(--mut);font-size:13px;padding:24px 16px 40px;border-top:1px solid var(--line)}
+
+@media(max-width:900px){
+ .hero{grid-template-columns:minmax(0,1fr)}
+ .wrap{grid-template-columns:minmax(0,1fr)}
+ .side{position:sticky;top:0;z-index:5;max-height:none;overflow:visible;background:rgba(6,9,14,.94);backdrop-filter:blur(8px);padding:10px 0 8px;margin:0 calc(-1*max(4vw,16px));padding-inline:max(4vw,16px);border-bottom:1px solid var(--line)}
+ .toc{display:none}
+ .count{margin:6px 2px 0;min-height:0}
+ .chips{display:flex;gap:6px;overflow-x:auto;padding:8px 0 2px;scrollbar-width:none}
+ .chips a{flex:none;font-size:14px;padding:6px 12px;border:1px solid var(--line2);border-radius:999px;color:var(--ink);text-decoration:none;white-space:nowrap}
+ .chips a b{color:var(--acc);margin-right:6px;font-family:var(--h)}
+ .chips a.on{border-color:var(--acc);background:rgba(67,198,255,.12)}
+ html{scroll-padding-top:140px}
+}
+@media(max-width:600px){.facts{grid-template-columns:repeat(2,minmax(0,1fr))}.facts div{padding-bottom:8px}body{font-size:16px}}
+</style>
+</head>
+<body>
+<header class="hero">
+ <div class="beam" style="left:4%"></div><div class="beam b2"></div>
+ <div style="position:relative;z-index:1">
+  <p class="kick">Super Onze TCG · Versão 0.6</p>
+  <h1>Livro de<span>Regras</span></h1>
+  <p class="lead">Cada partida é um jogo de futebol em 2 tempos. Para marcar, o atacante precisa furar a defesa e depois vencer o goleiro. Sem sorte nos combates: só números, técnicas e desgaste.</p>
+  <div class="facts">
+   <div><b>41</b><span>cartas no deck</span></div>
+   <div><b>2 × 7</b><span>tempos × turnos</span></div>
+   <div><b>8</b><span>teto de Espírito</span></div>
+   <div><b>8</b><span>limite de mão</span></div>
+  </div>
+ </div>
+ <figure class="pitch" style="margin:0">
+  <svg viewBox="0 0 760 470" role="img" aria-label="Diagrama do campo: cada jogador tem uma linha de 5 lugares, uma Zona do Goleiro e um banco com até 5 lugares">
+   <defs>
+    <linearGradient id="gr" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1a6634"/><stop offset="1" stop-color="#0f4321"/></linearGradient>
+    <pattern id="st" width="80" height="470" patternUnits="userSpaceOnUse"><rect width="40" height="470" fill="rgba(255,255,255,.04)"/></pattern>
+    <g id="slot"><rect x="-26" y="-36" width="52" height="72" rx="6" fill="rgba(4,12,8,.55)" stroke="currentColor" stroke-width="2" stroke-dasharray="5 4"/></g>
+    <g id="card"><rect x="-26" y="-36" width="52" height="72" rx="6" fill="#0d1a26" stroke="currentColor" stroke-width="2.5"/><rect x="-20" y="-30" width="40" height="34" rx="3" fill="currentColor" opacity=".35"/><rect x="-20" y="10" width="28" height="5" rx="2" fill="#fff" opacity=".6"/><rect x="-20" y="20" width="18" height="5" rx="2" fill="#fff" opacity=".35"/></g>
+   </defs>
+   <rect x="8" y="8" width="560" height="454" rx="10" fill="url(#gr)"/>
+   <rect x="8" y="8" width="560" height="454" rx="10" fill="url(#st)"/>
+   <g fill="none" stroke="rgba(255,255,255,.55)" stroke-width="2">
+    <rect x="22" y="22" width="532" height="426" rx="2"/><line x1="22" y1="235" x2="554" y2="235"/><circle cx="288" cy="235" r="46"/>
+    <rect x="198" y="22" width="180" height="58"/><rect x="198" y="390" width="180" height="58"/>
+   </g>
+   <circle cx="288" cy="235" r="4" fill="#fff"/>
+   <!-- adversário -->
+   <g color="#e5484d">
+    <use href="#card" x="128" y="172"/><use href="#card" x="208" y="172"/><use href="#slot" x="288" y="172"/><use href="#card" x="368" y="172"/><use href="#slot" x="448" y="172"/>
+    <use href="#card" x="288" y="70" transform="rotate(0)"/>
+   </g>
+   <!-- você -->
+   <g color="#43c6ff">
+    <use href="#card" x="128" y="298"/><use href="#card" x="208" y="298"/><use href="#card" transform="translate(288 298) rotate(90)"/><use href="#slot" x="368" y="298"/><use href="#card" x="448" y="298"/>
+    <use href="#card" x="288" y="400"/>
+   </g>
+   <!-- bancos -->
+   <rect x="590" y="8" width="162" height="215" rx="10" fill="#0b1119" stroke="rgba(255,255,255,.14)"/>
+   <rect x="590" y="247" width="162" height="215" rx="10" fill="#0b1119" stroke="rgba(255,255,255,.14)"/>
+   <g color="#e5484d" transform="translate(0 -6) scale(1)">
+    <use href="#card" transform="translate(632 80) scale(.62)"/><use href="#card" transform="translate(671 80) scale(.62)"/><use href="#card" transform="translate(710 80) scale(.62)"/><use href="#slot" transform="translate(651 140) scale(.62)"/><use href="#slot" transform="translate(690 140) scale(.62)"/>
+   </g>
+   <g color="#43c6ff">
+    <use href="#card" transform="translate(632 330) scale(.62)"/><use href="#card" transform="translate(671 330) scale(.62)"/><use href="#slot" transform="translate(710 330) scale(.62)"/><use href="#slot" transform="translate(651 390) scale(.62)"/><use href="#slot" transform="translate(690 390) scale(.62)"/>
+   </g>
+   <text class="lb" x="671" y="36" text-anchor="middle">Banco · até 5</text>
+   <text class="lb" x="671" y="275" text-anchor="middle">Banco · até 5</text>
+   <text x="671" y="200" text-anchor="middle" fill="#93a0b2" style="fill:#93a0b2;font-size:13px">gera 1 Espírito cada</text>
+   <text x="671" y="440" text-anchor="middle" style="fill:#93a0b2;font-size:13px">gera 1 Espírito cada</text>
+   <text class="lb" x="44" y="128">Linha · 5 lugares</text>
+   <text class="lb" x="44" y="356" style="fill:#fff">Linha · 5 lugares</text>
+   <text class="lb" x="336" y="76">Zona do Goleiro</text>
+   <text class="lb" x="336" y="406">Zona do Goleiro</text>
+   <text x="288" y="352" text-anchor="middle" style="font-size:13px;fill:#cfe9ff">deitado</text>
+  </svg>
+  <figcaption class="legend"><span><i style="background:#43c6ff"></i>Você</span><span><i style="background:#e5484d"></i>Adversário</span><span>Carta virada de lado = jogador deitado (já participou de um combate)</span></figcaption>
+ </figure>
+</header>
+
+<div class="wrap">
+ <nav class="side" aria-label="Índice">
+  <div class="search">
+   <svg viewBox="0 0 24 24" fill="none" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg>
+   <input id="q" type="text" enterkeyhint="search" placeholder="Buscar nas regras…" aria-label="Buscar nas regras" autocomplete="off">
+   <button id="clr" class="hide" aria-label="Limpar busca">×</button>
+  </div>
+  <div class="count" id="cnt" aria-live="polite"></div>
+  <div class="chips" id="chips"><!--CHIPS--></div>
+  <ul class="toc" id="toc"><!--NAV--></ul>
+ </nav>
+ <main id="main">
+<!--BODY-->
+  <p class="empty hide" id="none">Nenhuma regra encontrada para essa busca. Tente outra palavra, como "Espírito" ou "chute".</p>
+ </main>
+</div>
+<footer>Super Onze TCG · Livro de Regras v0.6 · atualizado em 10 de dezembro de 2026</footer>
+<button class="top" id="top" aria-label="Voltar ao topo">↑</button>
+
+<script>
+{
+const $=s=>document.querySelector(s), secs=[...document.querySelectorAll('.sec')];
+const norm=s=>s.normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase();
+const orig=new Map(secs.map(s=>[s,s.innerHTML]));
+const q=$('#q'), clr=$('#clr'), cnt=$('#cnt');
+function mark(el,nq){
+  const w=document.createTreeWalker(el,NodeFilter.SHOW_TEXT), nodes=[];let n,hits=0;
+  while(n=w.nextNode())nodes.push(n);
+  for(const t of nodes){
+    const txt=t.nodeValue, nt=norm(txt);let i=nt.indexOf(nq);if(i<0)continue;
+    const f=document.createDocumentFragment();let last=0;
+    while(i>=0){f.append(txt.slice(last,i));const m=document.createElement('mark');m.textContent=txt.slice(i,i+nq.length);f.append(m);hits++;last=i+nq.length;i=nt.indexOf(nq,last)}
+    f.append(txt.slice(last));t.replaceWith(f);
+  }
+  return hits;
+}
+function run(){
+  const v=q.value.trim(), nq=norm(v);clr.classList.toggle('hide',!v);
+  try{sessionStorage.setItem('so-q',v)}catch(e){}
+  let total=0,shown=0;
+  for(const s of secs){
+    s.innerHTML=orig.get(s);
+    if(nq.length<2){s.classList.remove('hide');continue}
+    const blocks=[...s.children].filter(c=>c.tagName!=='H2');
+    let h=0;
+    for(const b of blocks){const k=mark(b,nq);b.classList.toggle('hide',!k&&b.tagName!=='H3');h+=k}
+    h+=mark(s.querySelector('h2'),nq);
+    if(h){for(const b of s.querySelectorAll('h3')){let x=b.nextElementSibling,any=false;while(x&&x.tagName!=='H3'){if(!x.classList.contains('hide'))any=true;x=x.nextElementSibling}b.classList.toggle('hide',!any&&!b.querySelector('mark'))}}
+    s.classList.toggle('hide',!h);total+=h;if(h)shown++;
+  }
+  document.querySelectorAll('.toc a,.chips a').forEach(a=>{const s=document.getElementById(a.dataset.s||a.hash.slice(1));a.classList.toggle('dim',nq.length>=2&&s&&s.classList.contains('hide'))});
+  $('#none').classList.toggle('hide',!(nq.length>=2&&!total));
+  cnt.textContent=nq.length>=2?(total?`${total} ocorrência${total>1?'s':''} em ${shown} seç${shown>1?'ões':'ão'}`:'Nada encontrado'):'';
+}
+let tm;q.addEventListener('input',()=>{clearTimeout(tm);tm=setTimeout(run,120)});
+q.addEventListener('keydown',e=>{if(e.key==='Escape'){q.value='';run()}if(e.key==='Enter'){const m=document.querySelector('main mark');m&&m.scrollIntoView({block:'center'})}});
+clr.addEventListener('click',()=>{q.value='';run();q.focus()});
+document.addEventListener('keydown',e=>{if(e.key==='/'&&document.activeElement!==q){e.preventDefault();q.focus()}});
+try{const v=sessionStorage.getItem('so-q');if(v){q.value=v;run()}}catch(e){}
+// seção ativa
+const links=[...document.querySelectorAll('.toc>li>a,.chips a')];
+const io=new IntersectionObserver(es=>{for(const e of es)if(e.isIntersecting){const id=e.target.id;links.forEach(a=>a.classList.toggle('on',a.hash==='#'+id));const c=document.querySelector('.chips a.on');if(c&&getComputedStyle($('#chips')).display!=='none')c.scrollIntoView({block:'nearest',inline:'center'})}},{rootMargin:'-20% 0px -70% 0px'});
+secs.forEach(s=>io.observe(s));
+const top=$('#top');addEventListener('scroll',()=>top.classList.toggle('show',scrollY>700),{passive:true});
+top.addEventListener('click',()=>scrollTo({top:0}));
+const go=()=>{const h=location.hash.slice(1);const el=h&&document.getElementById(h);if(el)el.scrollIntoView()};
+addEventListener('hashchange',go);if(location.hash)setTimeout(go,60);
+}
+</script>
+</body>
+</html>
